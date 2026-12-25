@@ -1,6 +1,6 @@
-// Gera a pasta docs/ (o que vai ao ar) a partir de fonte/. Uso: npm install && npm run montar
-const fs=require('fs'),path=require('path'),crypto=require('crypto'),R=path.join(__dirname,'fonte'),N=path.join(__dirname,'node_modules')+'/',sharp=require(N+'sharp'),es=require(N+'esbuild'),S=path.join(__dirname,'docs')+'/';
-(async()=>{fs.rmSync(S,{recursive:true,force:true});for(const d of ['m','t','fontes','icones'])fs.mkdirSync(S+d,{recursive:true});
+// Gera na raiz os arquivos que vão ao ar, a partir de fonte/. Uso: npm install && npm run montar
+const fs=require('fs'),path=require('path'),crypto=require('crypto'),R=path.join(__dirname,'fonte'),N=path.join(__dirname,'node_modules')+'/',sharp=require(N+'sharp'),es=require(N+'esbuild'),S=__dirname+'/';
+(async()=>{for(const f of ['m','t','fontes','icones',...fs.readdirSync(S).filter(f=>/^parte-.*\.js$/.test(f))])fs.rmSync(S+f,{recursive:true,force:true});for(const d of ['m','t','fontes','icones'])fs.mkdirSync(S+d,{recursive:true});
 await es.build({entryPoints:[R+'/app/app.js',R+'/pwa/instalar.js'],bundle:true,splitting:true,format:'esm',minify:true,target:'es2022',outdir:S,entryNames:'[name]',chunkNames:'parte-[hash]',alias:{'three/addons':N+'three/examples/jsm','three':N+'three/build/three.module.js'},legalComments:'none'});
 for(const d of ['m','t'])for(const f of fs.readdirSync(R+'/app/'+d))fs.copyFileSync(R+'/app/'+d+'/'+f,S+d+'/'+f);
 fs.copyFileSync(R+'/app/corpo-humano.glb',S+'corpo-humano.glb');for(const f of ['figtree','gabarito'])fs.copyFileSync(N+`@fontsource-variable/${f}/files/${f}-latin-wght-normal.woff2`,S+`fontes/${f}.woff2`);
@@ -42,7 +42,7 @@ fs.writeFileSync(S+'LICENCAS.txt',`Corpo, pele, cabelo e olhos: MakeHuman / MPFB
 three.js: licença MIT, Copyright 2010-2024 three.js authors. https://github.com/mrdoob/three.js/blob/master/LICENSE
 Fontes Figtree e Gabarito: SIL Open Font License 1.1. https://openfontlicense.org
 `);fs.writeFileSync(S+'.nojekyll','');
-const L=[];(function v(d){for(const f of fs.readdirSync(S+d).sort()){const p=d+f;if(fs.statSync(S+p).isDirectory())v(p+'/');else if(!/^(LICENCAS|\.nojekyll|sw\.js|index\.html)|tela-/.test(p))L.push(p)}})('');
+const L=[];(function v(d){for(const f of fs.readdirSync(S+d).sort()){const p=d+f;if(!d&&!/^(m|t|fontes|icones|parte-.*\.js|app\.js|instalar\.js|estilo\.css|app\.webmanifest|corpo-humano\.glb)$/.test(f))continue;if(fs.statSync(S+p).isDirectory())v(p+'/');else if(!/^(LICENCAS|\.nojekyll|sw\.js|index\.html)|tela-/.test(p))L.push(p)}})('');
 const h=crypto.createHash('sha256');for(const f of ['index.html',...L])h.update(fs.readFileSync(S+f));const V=h.digest('hex').slice(0,10);
 fs.writeFileSync(S+'sw.js',fs.readFileSync(R+'/pwa/sw.js','utf8').replace('__V__',V).replace('__A__',JSON.stringify(['./',...L])));
 let t=0;for(const f of L)t+=fs.statSync(S+f).size;console.log('versão',V,'arquivos',L.length,(t/1e6).toFixed(2)+' MB',fs.readdirSync(S).filter(f=>f.endsWith('.js')).map(f=>f+' '+(fs.statSync(S+f).size/1024|0)+'K').join(', '))})()
