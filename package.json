@@ -1,0 +1,14 @@
+{
+  "name": "movinapp",
+  "private": true,
+  "scripts": {
+    "montar": "node montar.js"
+  },
+  "devDependencies": {
+    "three": "0.170.0",
+    "sharp": "0.35.6",
+    "esbuild": "0.28.2",
+    "@fontsource-variable/figtree": "6.0.0",
+    "@fontsource-variable/gabarito": "6.0.0"
+  }
+}
