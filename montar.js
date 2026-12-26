@@ -23,6 +23,7 @@ fs.writeFileSync(S+'index.html',`<!DOCTYPE html>
 <title>MovinApp</title>
 <meta name="description" content="Movimentos em 3D com os músculos acesos, fichas para estudar e sequências guiadas.">
 <meta name="theme-color" content="#eaf2f0">
+<meta name="versao" content="${new Date().toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}">
 <link rel="manifest" href="app.webmanifest">
 <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icones/apple.png">
@@ -44,5 +45,5 @@ Fontes Figtree e Gabarito: SIL Open Font License 1.1. https://openfontlicense.or
 `);fs.writeFileSync(S+'.nojekyll','');
 const L=[];(function v(d){for(const f of fs.readdirSync(S+d).sort()){const p=d+f;if(!d&&!/^(m|me|fontes|icones|parte-.*\.js|app\.js|instalar\.js|estilo\.css|app\.webmanifest|boneco\.glb)$/.test(f))continue;if(fs.statSync(S+p).isDirectory())v(p+'/');else if(!/^(LICENCAS|\.nojekyll|sw\.js|index\.html)|tela-/.test(p))L.push(p)}})('');
 const h=crypto.createHash('sha256');for(const f of ['index.html',...L])h.update(fs.readFileSync(S+f));const V=h.digest('hex').slice(0,10);
-fs.writeFileSync(S+'sw.js',fs.readFileSync(R+'/pwa/sw.js','utf8').replace('__V__',V).replace('__A__',JSON.stringify(['./',...L])));
+fs.writeFileSync(S+'sw.js',fs.readFileSync(R+'/pwa/sw.js','utf8').replace('__V__',V).replace('__A__',JSON.stringify(Object.fromEntries([['./','index.html'],...L.map(f=>[f,f])].map(([u,f])=>[u,crypto.createHash('sha256').update(fs.readFileSync(S+f)).digest('hex').slice(0,16)])))));
 let t=0;for(const f of L)t+=fs.statSync(S+f).size;console.log('versão',V,'arquivos',L.length,(t/1e6).toFixed(2)+' MB',fs.readdirSync(S).filter(f=>f.endsWith('.js')).map(f=>f+' '+(fs.statSync(S+f).size/1024|0)+'K').join(', '))})()

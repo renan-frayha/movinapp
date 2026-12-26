@@ -8,3 +8,6 @@
 .inst-guia i{width:48px;height:48px;border-radius:16px;background:var(--cx);display:grid;place-items:center} .inst-guia .pri{width:100%} .inst-x{position:absolute;right:16px;top:16px;background:var(--cx)}
 @media(min-width:700px){.inst-guia{margin:auto;border-radius:30px}}
 .inst-nova{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:calc(var(--barra) + 12px);display:flex;align-items:center;gap:14px;background:var(--bt);color:var(--btt);border-radius:26px;padding:4px 8px 4px 20px;white-space:nowrap;font-weight:500} .inst-nova button{min-height:44px;padding:0 14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+.versao{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin:28px var(--lado) 8px;padding:10px 0;min-height:48px;text-align:left;color:var(--mute);font-size:15px} .versao b{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.inst-nova span:last-child{padding:12px 12px 12px 0}

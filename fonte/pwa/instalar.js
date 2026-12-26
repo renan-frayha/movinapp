@@ -34,12 +34,44 @@ addEventListener('appinstalled', () => { convite = null; adia(365); navigator.st
 new MutationObserver(poe).observe(document.getElementById('tela'), { childList: true }); poe();
 if (instalado()) navigator.storage?.persist?.();
 
-if ('serviceWorker' in navigator) addEventListener('load', async () => {
-  const r = await navigator.serviceWorker.register('sw.js').catch(() => null); if (!r) return;
-  const tinha = !!navigator.serviceWorker.controller; let trocou = false;
-  const avisa = w => { if (!tinha || document.querySelector('.inst-nova')) return; document.body.append(el('div.inst-nova', { role: 'status' }, el('span', {}, 'Versão nova pronta.'), el('button', { type: 'button', onclick: () => { trocou = true; w.postMessage('trocar'); } }, 'Atualizar'))); };
-  if (r.waiting) avisa(r.waiting);
-  r.addEventListener('updatefound', () => { const w = r.installing; w?.addEventListener('statechange', () => w.state === 'installed' && avisa(w)); });
-  navigator.serviceWorker.addEventListener('controllerchange', () => trocou && location.reload());
-  document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && r.update().catch(() => {}));
-});
+// ---------- atualização automática ----------
+// A versão nova baixa em segundo plano e entra sozinha quando ninguém está no meio de nada:
+// logo ao abrir (antes do primeiro toque) ou quando o aplicativo sai da frente. Nunca durante um treino.
+const treinando = () => location.hash.startsWith('#fazer-');
+let reg = null, pronta = null, mexeu = false, trocou = false, estado = '';
+const versao = document.querySelector('meta[name=versao]')?.content || '';
+const rodape = el('button.versao', { type: 'button', title: 'Procurar atualização', onclick: () => procura(true) });
+const diz = t => { estado = t; rodape.replaceChildren(el('span', {}, `Versão de ${versao}`), el('b', { role: 'status' }, t || 'Procurar atualização')); };
+function poeRodape() { const tela = document.getElementById('tela'); if (reg && tela.querySelector('.horas') && tela.lastElementChild !== rodape) tela.append(rodape); }
+const recado = (t, ...f) => { document.querySelector('.inst-nova')?.remove(); const r = el('div.inst-nova', { role: 'status' }, el('span', {}, t), ...f); document.body.append(r); return r; };
+function troca() { if (!pronta || trocou) return; trocou = true; try { sessionStorage.setItem('movinapp-trocou', '1'); } catch {} pronta.postMessage('trocar'); }
+function decide() {
+  if (!pronta || trocou) return;
+  if (treinando()) return document.querySelector('.inst-nova')?.remove();
+  if (!mexeu || document.visibilityState === 'hidden') return troca();
+  if (!document.querySelector('.inst-nova')) recado('Versão nova pronta.', el('button', { type: 'button', onclick: troca }, 'Atualizar'));
+}
+function acompanha(w) {
+  if (!w) return; diz('Baixando a versão nova');
+  const ve = () => { if (w.state === 'installed') { pronta = w; diz('Versão nova pronta'); decide(); } else if (w.state === 'redundant' && !trocou) diz('O download parou. Tentar de novo'); };
+  w.addEventListener('statechange', ve); ve();
+}
+async function procura(pedido) {
+  if (!reg) return; if (pronta) return pedido && troca(); if (reg.installing) return;
+  if (pedido) { mexeu = false; diz('Procurando'); }
+  try { await reg.update(); if (pedido && !reg.installing && !reg.waiting) diz('Você está na versão mais recente'); } catch { if (pedido) diz('Sem internet agora. Tentar de novo'); }
+}
+if ('serviceWorker' in navigator) (async () => {
+  const sw = navigator.serviceWorker, tinha = !!sw.controller;
+  for (const n of ['pointerdown', 'keydown']) addEventListener(n, e => { if (!rodape.contains(e.target)) mexeu = true; }, { passive: true, capture: true });
+  sw.addEventListener('controllerchange', () => { if (!tinha) return; if (trocou || !treinando()) return location.reload(); addEventListener('hashchange', () => location.reload(), { once: true }); });
+  reg = await sw.register('sw.js', { updateViaCache: 'none' }).catch(() => null); if (!reg) return;
+  diz(''); new MutationObserver(poeRodape).observe(document.getElementById('tela'), { childList: true }); poeRodape();
+  try { if (sessionStorage.getItem('movinapp-trocou')) { sessionStorage.removeItem('movinapp-trocou'); const r = recado('Aplicativo atualizado.'); setTimeout(() => r.remove(), 4000); } } catch {}
+  if (tinha) { reg.addEventListener('updatefound', () => acompanha(reg.installing)); acompanha(reg.waiting || reg.installing); } // o navegador pode ter começado antes desta página
+  procura(); // só abrir não basta: o navegador pode levar minutos para procurar por conta própria
+  addEventListener('hashchange', decide); addEventListener('online', () => procura());
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { mexeu = false; procura(); } else decide(); });
+  setInterval(() => procura(), 20 * 60e3);
+  if (instalado()) reg.periodicSync?.register('atualizar', { minInterval: 6 * 36e5 }).catch(() => {}); // procura até com o aplicativo fechado, quando o Android deixa
+})();
