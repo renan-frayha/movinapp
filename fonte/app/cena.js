@@ -7,36 +7,7 @@ import { vestir } from './visual.js';
 
 const VISTAS = [['Melhor ângulo', null], ['De frente', [0, 0.18, 1]], ['De lado', [1, 0.14, 0.001]], ['De cima', [0.001, 1, 0.12]]];
 const OSSOS = ['HeadTop_End', 'LeftHandMiddle4', 'RightHandMiddle4', 'LeftToe_End', 'RightToe_End', 'LeftFoot', 'RightFoot', 'LeftLeg', 'RightLeg', 'LeftForeArm', 'RightForeArm', 'Hips'];
-const sobe = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
-
-// quanto cada ponto da pele pertence a cada região (corpo em repouso, braços abertos)
-function mapear(malha, rp, rep) {
-  const at = malha.geometry.attributes, n = at.position.count, nn = V3(), v = V3(), R = {}, osso = malha.skeleton.bones.map(b => b.name.replace(/^mixamorig:?/, ''));
-  const por = (r, i, x) => { if (x > 0.01) (R[r] ??= new Float32Array(n))[i] = Math.min(1, (R[r][i] || 0) + x); };
-  for (let i = 0; i < n; i++) {
-    v.fromArray(rep, i * 3); nn.fromBufferAttribute(at.normal, i).normalize(); // o tronco e as pernas quase não giram entre a malha e o repouso
-    const f = sobe(-0.1, 0.4, nn.z), t = sobe(-0.1, 0.4, -nn.z); let tr = 0;
-    for (let j = 0; j < 4; j++) {
-      const w = at.skinWeight.getComponent(i, j); if (w < 0.02) continue;
-      const o = osso[at.skinIndex.getComponent(i, j)], l = o.startsWith('Left') ? 1 : -1, p = o.replace(/^(Left|Right)/, '');
-      if (/^(Hips|Spine|Shoulder)/.test(p)) tr += w;
-      else if (p === 'Neck') por('pesc', i, w);
-      else if (p === 'Arm') { const k = (v.x * l - rp.LeftArm.x) / (rp.LeftForeArm.x - rp.LeftArm.x); por('omb', i, w * (1 - sobe(0.28, 0.5, k))); por('brac', i, w * sobe(0.28, 0.5, k)); }
-      else if (p === 'ForeArm' || p.startsWith('Hand')) { const k = p === 'ForeArm' ? (v.x * l - rp.LeftForeArm.x) / (rp.LeftHand.x - rp.LeftForeArm.x) : 1; por('pun', i, w * sobe(0.3, 0.7, k)); por('brac', i, w * (1 - sobe(0, 0.3, k)) * 0.6); }
-      else if (p === 'UpLeg') { const k = (rp.LeftUpLeg.y - v.y) / (rp.LeftUpLeg.y - rp.LeftLeg.y), topo = 1 - sobe(0.12, 0.34, k), fim = 1 - sobe(0.88, 0.98, k); por('coxaf', i, w * f * sobe(0.1, 0.3, k) * fim); por('coxat', i, w * t * sobe(0.25, 0.42, k) * fim); por('flex', i, w * f * topo); por('glut', i, w * t * topo); por('adut', i, w * sobe(0.15, 0.7, -nn.x * l) * fim); }
-      else if (p === 'Leg') { const k = (rp.LeftLeg.y - v.y) / (rp.LeftLeg.y - rp.LeftFoot.y); por('pant', i, w * t * sobe(0.05, 0.18, k) * (1 - sobe(0.6, 0.85, k))); por('pes', i, w * sobe(0.82, 0.98, k)); }
-      else if (p === 'Foot' || p.startsWith('Toe')) por('pes', i, w);
-    }
-    if (tr > 0.02) { // tronco por altura
-      const y = v.y, lado = Math.abs(v.x); por('omb', i, tr * sobe(0.15, 0.19, lado) * sobe(1.38, 1.43, y));
-      por('peito', i, tr * f * sobe(1.29, 1.33, y) * (1 - sobe(1.45, 1.49, y))); por('abd', i, tr * sobe(-0.5, 0.05, nn.z) * sobe(1.02, 1.06, y) * (1 - sobe(1.27, 1.31, y)));
-      por('cost', i, tr * t * sobe(1.21, 1.26, y)); por('lomb', i, tr * t * sobe(1.05, 1.09, y) * (1 - sobe(1.2, 1.25, y)));
-      por('glut', i, tr * t * (1 - sobe(1.03, 1.08, y))); por('flex', i, tr * f * (1 - sobe(1.0, 1.05, y))); por('pesc', i, tr * sobe(1.49, 1.53, y) * (1 - sobe(0.08, 0.12, lado)));
-    }
-  }
-  return R;
-}
 
 export async function criarCena(progresso, foto, arq) {
   const cv = document.createElement('canvas'); cv.id = 'cv'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Corpo em 3D demonstrando o movimento. Arraste para girar.');
@@ -54,8 +25,7 @@ export async function criarCena(progresso, foto, arq) {
   const chao = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.ShadowMaterial({ color: 0x0b2a33, opacity: 0.26 })); chao.rotation.x = -Math.PI / 2; chao.position.y = -0.018; chao.receiveShadow = true; scene.add(tapete, chao);
   const orb = new OrbitControls(camera, cv); orb.enableDamping = true; orb.enablePan = false; orb.enableZoom = false; orb.maxPolarAngle = Math.PI * 0.49;
 
-  const bon = await criarBoneco(arq || 'corpo-humano.glb', progresso), { U, partes } = await vestir(bon.root), v0 = V3();
-  for (const p of partes) p.R = mapear(p.m, bon.rp, p.rep);
+  const bon = await criarBoneco(arq || 'boneco.glb', progresso), { tom, partes } = await vestir(bon.root), v0 = V3();
   scene.add(bon.root);
   let sel = [];
   function pintar(reg = [], apoio = []) {
@@ -68,7 +38,7 @@ export async function criarCena(progresso, foto, arq) {
   }
   pintar();
 
-  let novoQ = true, q = null, vista = [0, 0, 1], modo = 0, alvo = null, Q = [], T = 1, cs = [], segue = false, t = 0, last = 0, vivo = false, tempo = null, legenda = null, lim = [0.86, 0.84, -0.84], resp = 0, lento = 0, cada = [], zs = [1], zAnt = 1;
+  let novoQ = true, q = null, vista = [0, 0, 1], modo = 0, alvo = null, Q = [], T = 1, cs = [], segue = false, t = 0, last = 0, vivo = false, tempo = null, legenda = null, lim = [0.86, 0.84, -0.84], lento = 0, cada = [], zs = [1], zAnt = 1;
   const cAnt = V3(), cAg = V3(), tmp = V3();
   orb.addEventListener('start', () => { alvo = null; });
   function amostrar(quadros) {
@@ -110,14 +80,14 @@ export async function criarCena(progresso, foto, arq) {
     const bruto = last ? (ts - last) / 1000 : 0, dt = Math.min(0.1, bruto); last = ts;
     const novo = tempo?.(dt); if (!q) return;
     lento = lento * 0.95 + (bruto < 0.5 ? bruto : 0) * 0.05; if (lento > 0.034 && dpr > 1) { dpr = Math.max(1, dpr - 0.5); lento = 0.016; renderer.setPixelRatio(dpr); medida(); } // aparelho mais lento: menos pontos, mesma fluidez
-    t = novo ?? t + dt; resp += dt; U.uR.value = 0.0055 * (1 + Math.sin(resp * 1.55)); bon.mover(poseEm(q, t), novoQ ? null : dt); novoQ = false;
+    t = novo ?? t + dt; bon.mover(poseEm(q, t), novoQ ? null : dt); novoQ = false;
     centro(t, cAg); tmp.copy(cAg).sub(cAnt); if (tmp.length() < 0.5) { camera.position.add(tmp); orb.target.add(tmp); } cAnt.copy(cAg);
     { const z = perto(t); if (!alvo) camera.position.sub(orb.target).multiplyScalar(z / zAnt).add(orb.target); zAnt = z; }
     if (alvo) { const k = 1 - Math.exp(-dt * 7); tmp.copy(cAg).addScaledVector(alvo.d, alvo.r * zAnt); camera.position.lerp(tmp, k); orb.target.lerp(cAg, k); if (camera.position.distanceTo(tmp) < 0.01) alvo = null; }
     sol.position.copy(cAg).add(LUZ); sol.target.position.copy(cAg); orb.update(); renderer.render(scene, camera); if (legenda) legendas();
   }
   return {
-    cv, bon, _t: foto && { bon, scene, camera, renderer },
+    cv, bon, tom, _t: foto && { bon, scene, camera, renderer },
     // coloca o palco em uma tela; aoPasso(dt) pode devolver o tempo do movimento
     montar(el, aoPasso, leg) { el.append(cv); tempo = aoPasso || null; legenda = leg || null; q = null; modo = 0; medida(); if (!vivo) { vivo = true; last = 0; requestAnimationFrame(quadro); } },
     mostrar(quadros, dir, reg, apoio) { amostrar(quadros); q = quadros; novoQ = true; vista = dir; t = 0; pintar(reg, apoio); enquadrar(dirAtual(), true); },

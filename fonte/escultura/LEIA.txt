@@ -1,0 +1,1 @@
+Receita do boneco.glb. escultor.js lê base.json (descompactado) e grava o modelo; os caminhos no topo dos arquivos precisam ser ajustados antes de rodar.

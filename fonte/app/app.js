@@ -10,7 +10,7 @@ const FAM = por(FAMILIAS), HORA = por(MOMENTOS), ORI = por(ORIGENS), SEQS = [...
 const cor = m => FAM[m.fam].cor;
 
 // ---------- peças ----------
-const IC = { treinar: 'M7 4.5v15l12.5-7.5z', movimentos: 'M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z', estudar: 'M12 6.5C10 5 7 4.6 3.5 5v13.5c3.500-.4 6.500 0 8.500 1.500 2-1.500 5-1.900 8.500-1.500V5C17 4.600 14 5 12 6.500zM12 6.500V20', volta: 'M15 5l-7 7 7 7', fecha: 'M6 6l12 12M18 6L6 18', salvo: 'M6.500 4h11v16.500L12 16.500l-5.500 4z', girar: 'M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z', voz: 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11', mudo: 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5', pausa: 'M8 5v14M16 5v14', ant: 'M18 5.500v13L8.500 12zM6 5.500v13', prox: 'M6 5.500v13l9.500-6.500zM18 5.500v13', lista: 'M8.500 6.500H20M8.500 12H20M8.500 17.500H20M4 6.500h.01M4 12h.01M4 17.500h.01', sol: 'M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400', lua: 'M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z', feito: 'M5 12.500l4.500 4.500L19 7.500', busca: 'M11 4.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13zM16 16l4.500 4.500', abre: 'M6 9.500l6 6 6-6', refaz: 'M4 12a8 8 0 1 0 2.500-5.800M4 3v4.500h4.500' };
+const IC = { corpo: 'M12 2.8a2.600 2.600 0 1 1 0 5.200 2.600 2.600 0 0 1 0-5.200zM5.500 11.500c4 1 9 1 13 0M10 12.200V16l-1.500 5.200M14 12.200V16l1.500 5.200M10 16h4', treinar: 'M7 4.5v15l12.5-7.5z', movimentos: 'M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z', estudar: 'M12 6.5C10 5 7 4.6 3.5 5v13.5c3.500-.4 6.500 0 8.500 1.500 2-1.500 5-1.900 8.500-1.500V5C17 4.600 14 5 12 6.500zM12 6.500V20', volta: 'M15 5l-7 7 7 7', fecha: 'M6 6l12 12M18 6L6 18', salvo: 'M6.500 4h11v16.500L12 16.500l-5.500 4z', girar: 'M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z', voz: 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11', mudo: 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5', pausa: 'M8 5v14M16 5v14', ant: 'M18 5.500v13L8.500 12zM6 5.500v13', prox: 'M6 5.500v13l9.500-6.500zM18 5.500v13', lista: 'M8.500 6.500H20M8.500 12H20M8.500 17.500H20M4 6.500h.01M4 12h.01M4 17.500h.01', sol: 'M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400', lua: 'M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z', feito: 'M5 12.500l4.500 4.500L19 7.500', busca: 'M11 4.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13zM16 16l4.500 4.500', abre: 'M6 9.500l6 6 6-6', refaz: 'M4 12a8 8 0 1 0 2.500-5.800M4 3v4.500h4.500' };
 function ic(n) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', IC[n]); if (['treinar', 'ant', 'prox'].includes(n)) p.setAttribute('fill', 'currentColor'); s.append(p); return s; }
 function h(tag, p = {}, ...f) {
   const [t, ...cl] = tag.split('.'), o = document.createElement(t); if (cl.length) o.className = cl.join(' ');
@@ -19,14 +19,15 @@ function h(tag, p = {}, ...f) {
 }
 const marca = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 64 64'); s.setAttribute('class', 'logo'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = '<rect width="64" height="64" rx="18" class="lf"/><path d="M13 48V37a8.500 8.500 0 0 1 17 0v11M30 37a10.500 10.500 0 0 1 21 0v11" class="lm"/><circle cx="21.500" cy="17" r="5.500" class="lp"/>'; return s; };
 const botao = (icone, nome, fn, p = {}) => h('button.sbt', { type: 'button', title: nome, 'aria-label': nome, onclick: fn, ...p }, ic(icone));
-const foto = (id, larga) => h('img', { src: `m/${id}.webp`, alt: '', width: 440, height: 440, loading: larga ? 'eager' : 'lazy', decoding: 'async' });
+const arqFoto = id => `${G.corpo === 'escuro' ? 'me' : 'm'}/${id}.webp`;
+const foto = (id, larga) => h('img', { src: arqFoto(id), 'data-foto': id, alt: '', width: 440, height: 440, loading: larga ? 'eager' : 'lazy', decoding: 'async' });
 const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`, relog = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const sec = (t, sub, ...f) => h('section.sec', {}, h('h2', {}, t), sub && h('p', {}, sub), ...f);
 const linha = m => h('a.lin', { href: '#mov-' + m.id, c: cor(m) }, h('div.ft', {}, foto(m.id)), h('div', {}, h('b', {}, m.nome), h('span', {}, m.reg.map(r => REGIOES[r]).join(', '))));
 const mini = m => h('a.cz', { href: '#mov-' + m.id, c: cor(m) }, h('div.t', {}, h('h3', {}, m.nome)), foto(m.id));
 
 // ---------- guardado neste aparelho ----------
-let G = { salvos: [], feitos: {}, voz: true, dias: [], tema: '', parado: null }; try { G = { ...G, ...JSON.parse(localStorage.getItem('movimento') || '{}') }; } catch (e) {}
+let G = { salvos: [], feitos: {}, voz: true, dias: [], tema: '', corpo: '', parado: null }; try { G = { ...G, ...JSON.parse(localStorage.getItem('movimento') || '{}') }; } catch (e) {}
 const guardar = () => { try { localStorage.setItem('movimento', JSON.stringify(G)); } catch (e) {} };
 const faz = t => { const d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5); return d < 1 ? 'Feita hoje' : d === 1 ? 'Feita ontem' : `Feita há ${d} dias`; };
 
@@ -34,8 +35,10 @@ const hoje0 = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1)
 
 // ---------- claro e noturno ----------
 const escuro = matchMedia('(prefers-color-scheme: dark)'), noite = () => G.tema ? G.tema === 'noite' : escuro.matches;
-function tema() { document.documentElement.dataset.tema = noite() ? 'noite' : 'dia'; document.querySelector('meta[name=theme-color]').content = noite() ? '#0f2230' : '#eaf2f0'; cena?.noite(noite()); }
+function tema() { document.documentElement.dataset.tema = noite() ? 'noite' : 'dia'; document.querySelector('meta[name=theme-color]').content = noite() ? '#0f2230' : '#eaf2f0'; cena?.noite(noite()); document.documentElement.dataset.corpo = G.corpo === 'escuro' ? 'escuro' : 'claro'; cena?.tom(G.corpo === 'escuro' ? noite() ? 'escuroNoite' : 'escuro' : 'claro'); }
 escuro.addEventListener('change', tema);
+// cor do boneco: vale para o 3D e para as miniaturas de todas as telas
+function botaoCorpo() { const b = botao('corpo', '', () => { G.corpo = G.corpo === 'escuro' ? 'claro' : 'escuro'; guardar(); tema(); document.querySelectorAll('img[data-foto]').forEach(i => { i.src = arqFoto(i.dataset.foto); }); ver(); }), ver = () => { b.title = G.corpo === 'escuro' ? 'Usar boneco claro' : 'Usar boneco escuro'; b.setAttribute('aria-label', b.title); }; ver(); return b; }
 function botaoTema() { const b = botao('sol', '', () => { G.tema = noite() ? 'dia' : 'noite'; guardar(); tema(); ver(); }), ver = () => { b.title = noite() ? 'Usar cores claras' : 'Usar cores noturnas'; b.setAttribute('aria-label', b.title); b.replaceChildren(ic(noite() ? 'sol' : 'lua')); }; ver(); return b; }
 
 // ---------- duração das sequências ----------
@@ -83,14 +86,14 @@ function pTreinar() {
   let destaque = MOV[SEQ[(HORA[horaEscolhida] || agora()).seq].capa];
   const mostraCapa = c => { const m = destaque; c.margem([.9, .92, -.74]); c.toque('pan-y'); c.mostrar(matchMedia('(prefers-reduced-motion: reduce)').matches ? [{ d: 1, pose: m.q[m.capa].pose }] : m.q, m.vista, m.reg, m.apoio); };
   const tx = h('div.tx'), acoes = h('div.acoes'), box = palco(destaque.id, null, (c, b) => { c.montar(b); mostraCapa(c); });
-  const hoje = h('section.hoje', {}, h('div.marca', {}, marca(), h('b', {}, 'MovinApp'), botaoTema()), tx, box, acoes);
+  const hoje = h('section.hoje', {}, h('div.marca', {}, marca(), h('b', {}, 'MovinApp'), botaoCorpo(), botaoTema()), tx, box, acoes);
   const pilulas = MOMENTOS.map(x => h('button.pil', { type: 'button', onclick: () => escolher(x) }, x.nome));
   function escolher(x) {
     horaEscolhida = x.id; pilulas.forEach((p, i) => p.setAttribute('aria-pressed', MOMENTOS[i] === x)); requestAnimationFrame(() => { const p = pilulas[MOMENTOS.indexOf(x)], f = p.parentElement; if (f) f.scrollLeft = p.offsetLeft - f.offsetLeft - 20; }); const sq = SEQ[x.seq];
     const m = MOV[sq.capa]; destaque = m;
     tx.replaceChildren(h('h1', { tabindex: -1 }, x.nome), h('p', {}, x.faz)); hoje.style.setProperty('--c', FAM[SEQ_INFO[sq.id].fam].cor);
     acoes.replaceChildren(h('a.pri', { href: '#fazer-' + sq.id }, ic('treinar'), 'Começar', h('span', {}, dura(sq))), h('a.sec2', { href: '#seq-' + sq.id }, sq.nome));
-    if (cena && box.contains(cena.cv)) mostraCapa(cena); else box.querySelector('.espera')?.setAttribute('src', `m/${m.id}.webp`);
+    if (cena && box.contains(cena.cv)) mostraCapa(cena); else box.querySelector('.espera')?.setAttribute('src', arqFoto(m.id));
   }
   escolher(HORA[horaEscolhida] || agora());
   const g = t => SEQS.filter(s => SEQ_INFO[s.id].grupo === t), salvos = G.salvos.filter(i => MOV[i]).map(i => MOV[i]);
@@ -132,7 +135,7 @@ function pMovimento(m) {
   const s = botao('salvo', 'Salvar movimento', () => { G.salvos = G.salvos.includes(m.id) ? G.salvos.filter(x => x !== m.id) : [m.id, ...G.salvos]; guardar(); marca(); });
   const marca = () => { const on = G.salvos.includes(m.id); s.setAttribute('aria-pressed', on); s.title = on ? 'Tirar dos salvos' : 'Salvar movimento'; s.setAttribute('aria-label', s.title); }; marca();
   const bloco = (t, ...x) => h('section', {}, h('h2', {}, t), ...x);
-  return [palco(m.id, m, (c, box) => { c.montar(box, null, legendas(box)); mostra(m)(c); }, h('div.barra', {}, botao('volta', 'Voltar', voltar), h('span.v'), girar(), s)),
+  return [palco(m.id, m, (c, box) => { c.montar(box, null, legendas(box)); mostra(m)(c); }, h('div.barra', {}, botao('volta', 'Voltar', voltar), h('span.v'), botaoCorpo(), girar(), s)),
     h('div.fic.dupla', {},
       h('header.cab.todo', {}, h('h1', { tabindex: -1 }, m.nome), m.outro && h('p', {}, 'Também chamado de ' + m.outro + '.'), h('div.quebra', {}, h('a.fam', { href: '#fam-' + f.id, c: f.cor }, f.nome), h('span', { class: 'mute' }, 'Nível ' + NIVEIS[m.nivel].toLowerCase()))),
       bloco('Para que serve', h('p', {}, m.serve)),
@@ -222,7 +225,7 @@ function pTreino(sq, salvo) {
   const dlg = h('dialog', { id: 'lista', 'aria-label': 'Movimentos da sequência', onclick: e => { if (e.target === dlg) dlg.close(); } }, h('div.dt', {}, h('h2', {}, 'Movimentos'), botao('fecha', 'Fechar lista', () => dlg.close())), h('ul', {}, sq.itens.map((x, k) => h('li', {}, h('button.lin.tem3', { type: 'button', c: cor(MOV[x.m]), onclick: () => { const v = ETAPAS[S.i].v; ir(ETAPAS.findIndex(e => e.n === k && e.v === v), S.run); dlg.close(); } }, h('div.ft', {}, foto(x.m)), h('div', {}, h('b', {}, MOV[x.m].nome)), h('em', {}, medidaItem(sq, x)))))));
   const v = h('section.treino', { id: 'treino' }, h('div.seg', { id: 'seg', 'aria-hidden': true }, (ROD ? [0] : ETAPAS).map(e => { const i = h('i', {}, h('b')); if (e) i.style.flexGrow = e.seg; return i; })),
     h('div.cima', {}, botao('fecha', 'Sair do treino', voltar), h('p', { id: 'step' }), botao('lista', 'Ver movimentos', () => dlg.showModal()), botao('voz', 'Som e voz', () => { S.voz = G.voz = !S.voz; guardar(); if (!S.voz) cala(); pinta(); }, { id: 'voz' })),
-    palco(ETAPAS[S.i].m.id, null, (c, b) => { c.montar(b, () => t); c.toque('none'); por3d(); }, [h('div', { id: 'prep', hidden: true }), h('div.lateral', {}, girar(), h('button.sbt', { id: 'spd', type: 'button', title: ROD || MISTO ? 'Ritmo da contagem' : 'Velocidade da demonstração', onclick: () => { S.vel = (S.vel + 1) % VEL.length; pinta(); } }))]),
+    palco(ETAPAS[S.i].m.id, null, (c, b) => { c.montar(b, () => t); c.toque('none'); por3d(); }, [h('div', { id: 'prep', hidden: true }), h('div.lateral', {}, girar(), botaoCorpo(), h('button.sbt', { id: 'spd', type: 'button', title: ROD || MISTO ? 'Ritmo da contagem' : 'Velocidade da demonstração', onclick: () => { S.vel = (S.vel + 1) % VEL.length; pinta(); } }))]),
     h('div.baixo', {}, h('h1', { id: 'name', tabindex: -1 }), h('p', { id: 'lado' }), h('p', { id: 'dica' }),
       h('div.ctl', {}, botao('ant', 'Movimento anterior', () => { const e = ETAPAS[S.i]; ir((e.reps ? S.feito > 2 : S.left < e.seg - 2) ? S.i : S.i - 1, S.run); }, { id: 'prev' }), h('div.cont', {}, h('span', { id: 'num' }), h('span', { id: 'uni' })), botao('prox', 'Próximo movimento', () => { if (ROD || S.i < ETAPAS.length - 1) ir(S.i + 1, S.run); }, { id: 'skip' })),
       h('button', { id: 'go', type: 'button', onclick: tocar }), h('div', { id: 'next' })), dlg);
