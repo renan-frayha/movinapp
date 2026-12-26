@@ -89,8 +89,8 @@ const gira = { h: [0.03, 0.985, 0.02], hr: [2, 62, 0], cr: [2, 78, 0], nr: [0, 7
 
 // 12 prancha no antebraço, joelho ao lado
 const ante = k => ({ w: [k * 0.05, 0.045, 0.52], p: [k * 0.35, -1, -0.4], f: [-k * 0.2, 0, 1], n: [0, -1, 0], c: 6 });
-const prancha = { h: [0, 0.35, -0.11], hr: [86, 0, 0], cr: [92, 0, 0], nr: [104, 0, 0], ...par(ante), ...pes(k => pe(k * 0.1, -1.08, { cal: 78, p: [k * 1, -0.3, 0.2] })) };
-const pJoelho = { ...prancha, hr: [86, 0, -6], l: { b: [0.52, 0.27, -0.34], f: [0.75, -0.6, -0.1], u: [0, 0.1, 1], p: [1, 0.25, 0.7] } };
+const prancha = { h: [0, 0.3, -0.08], hr: [81, 0, 0], cr: [82, 0, 0], nr: [104, 0, 0], ...par(ante), ...pes(k => pe(k * 0.1, -1.08, { cal: 78, p: [k * 1, -0.3, 0.2] })) };
+const pJoelho = { ...prancha, h: [0, 0.32, -0.08], hr: [83, 0, -6], l: { b: [0.52, 0.27, -0.34], f: [0.75, -0.6, -0.1], u: [0, 0.1, 1], p: [1, 0.25, 0.7] } };
 
 // 13 agachamento com insistência e panturrilha
 const iBaixo = agacha(0.3, 0.52, cruzados()), iPulso = agacha(0.3, 0.66, cruzados());
@@ -109,10 +109,10 @@ const sBaixo = { h: [0, 0.43, -0.16], hr: [44, 0, 0], cr: [66, 0, 0], nr: [22, 0
 
 // 16 prancha sobe e desce
 const mao = k => chao(k * 0.19, 0.27, 0, [k * 0.6, 0, -1]);
-const alta = { h: [0, 0.465, -0.17], hr: [72, 0, 0], cr: [73, 0, 0], nr: [80, 0, 0], ...par(mao), ...pes(k => pe(k * 0.12, -1.08, { cal: 72, p: [0, -1, 0.2] })) };
-const baixaP = { ...prancha, h: [0, 0.34, -0.11], ...pes(k => pe(k * 0.12, -1.08, { cal: 78, p: [k * 1, -0.3, 0.2] })) };
-const meia = { h: [0, 0.4, -0.14], hr: [78, 0, 0], cr: [81, 0, 6, 10], nr: [92, 0, 0], L: ante(1), R: mao(-1), l: alta.l, r: alta.r, arco: { R: 0.05 } };
-const altaE = { ...alta, arco: { L: 0.05 } }, meiaD = { ...meia, cr: [81, 0, -6, -10], L: mao(1), R: ante(-1), arco: { R: 0.05 } }, baixaE = { ...baixaP, arco: { L: 0.05 } };
+const alta = { h: [0, 0.45, -0.12], hr: [71, 0, 0], cr: [71, 0, 0], nr: [80, 0, 0], ...par(mao), ...pes(k => pe(k * 0.12, -1.08, { cal: 72, p: [0, -1, 0.2] })) };
+const baixaP = { ...prancha, h: [0, 0.3, -0.08], ...pes(k => pe(k * 0.12, -1.08, { cal: 78, p: [k * 1, -0.3, 0.2] })) };
+const meia = { h: [0, 0.37, -0.1], hr: [76, 0, 0], cr: [77, 0, 6, 10], nr: [92, 0, 0], L: ante(1), R: mao(-1), l: alta.l, r: alta.r, arco: { R: 0.05 } };
+const altaE = { ...alta, arco: { L: 0.05 } }, meiaD = { ...meia, cr: [77, 0, -6, -10], L: mao(1), R: ante(-1), arco: { R: 0.05 } }, baixaE = { ...baixaP, arco: { L: 0.05 } };
 
 // ---------- jiu-jitsu solo ----------
 // perna presa ao quadril: fi = quanto a coxa sobe (0 reta para baixo, 180 acima da cabeça), r = comprimento
@@ -177,8 +177,8 @@ const bDeita = com(costas, { h: [0.04, 0.13, 0], hr: [-84, 10, 14], cr: [-72, 14
 const bInv = com(alem, { h: [0, 0.4, 0.02], hr: [-152, 0, 0], cr: [-122, 0, 0], ...pernas(128, 0.72, 0.14) });
 
 // 26 flexão lateral: x = lado
-const flex = (x, baixo) => ({ h: [x, baixo ? 0.23 : 0.42, -0.2], hr: [baixo ? 84 : 74, 0, 0], cr: [baixo ? 87 : 74, 0, 0], nr: [baixo ? 72 : 60, 0, 0], ...par(k => chao(x + k * 0.27, 0.24, 0, [k, 0.5, -0.8])), ...pes(k => pe(x + k * 0.1, -1.1, { cal: 74, p: [k, -0.2, 0.2] })) });
-const flexPula = (x) => com(flex(x, 0), { h: [x, 0.53, -0.18], ...par(k => ({ ...chao(x + k * 0.2, 0.24, 0, [k * 0.6, 0, -1]), w: [x + k * 0.2, 0.15, 0.24] })), ...pes(k => pe(x + k * 0.1, -1.1, { y: 0.07, cal: 70, p: [0, -1, 0.2] })) });
+const flex = (x, baixo) => ({ h: [x, baixo ? 0.215 : 0.447, baixo ? -0.107 : -0.152], hr: [baixo ? 86 : 71, 0, 0], cr: [baixo ? 86 : 71, 0, 0], nr: [baixo ? 72 : 60, 0, 0], ...par(k => chao(x + k * 0.27, 0.24, 0, [k, 0.5, -0.8])), ...pes(k => pe(x + k * 0.1, -1.1, { cal: 74, p: [k, -0.2, 0.2] })) });
+const flexPula = (x) => com(flex(x, 0), { h: [x, 0.54, -0.12], ...par(k => ({ ...chao(x + k * 0.2, 0.24, 0, [k * 0.6, 0, -1]), w: [x + k * 0.2, 0.15, 0.24] })), ...pes(k => pe(x + k * 0.1, -1.1, { y: 0.07, cal: 70, p: [0, -1, 0.2] })) });
 
 // ---------- despertar em 5 minutos ----------
 const largo = (x, o) => pes(k => pe(k * x, 0.1, { vira: k * 16, p: [k * 0.3, 0, 1], ...(o || {}) }));
@@ -224,7 +224,7 @@ const eAlto = { h: [-0.06, 0.52, 0], hr: [2, 78, 0], cr: [-8, 74, 0], nr: [-12, 
 const noAr = (x, z, y, g, p = [0, 1, 0.3]) => { const S = s(g * G), C = c(g * G); return { b: [x, y + 0.13 * S - 0.09 * C, z + 0.13 * C + 0.09 * S], f: [0, S, C], u: [0, C, -S], p }; };
 // 34 escaladores (perna esquerda à frente)
 const escala = { h: [0, 0.5, -0.12], hr: [80, 0, 0], cr: [84, 0, 0], nr: [62, 0, 0], ...par(k => chao(k * 0.19, 0.31, 0, [k * 0.6, 0, -1])),
-  l: pe(0.1, -0.26, { y: 0.07, cal: 56, p: [0.25, -0.1, 1] }), r: pe(-0.1, -1.0, { cal: 66, p: [-0.1, -0.8, 0.6] }) };
+  l: pe(0.1, -0.26, { y: 0.07, cal: 56, p: [0.25, -0.1, 1] }), r: pe(-0.1, -1.05, { cal: 66, p: [-0.1, -0.8, 0.6] }) };
 // 35 extensões em L
 const eBase = { h: [0, 0.15, 0], hr: [-10, 0, 0], cr: [2, 0, 0], nr: [0, 0, 0], solo: 1, ...par(k => chao(k * 0.27, -0.03, k * 10, [k * 0.3, 0, -1])) };
 const eLonga = { ...eBase, hr: [-14, 0, 0], cr: [-6, 0, 0], ...pes(k => noAr(k * 0.07, 0.83, 0.13, 62)) }, eCurta = { ...eBase, ...pes(k => noAr(k * 0.08, 0.36, 0.13, 24)) };
@@ -269,7 +269,7 @@ const ponteAlto = { h: [0, 0.77, -0.02], hr: [-98, 0, 0], cr: [-140, 0, 0], nr: 
 
 // ---------- 4 minutos para as costas ----------
 // 45 melhor alongamento do mundo: prancha, pé à frente por fora da mão, braço ao teto
-const mPrancha = { ...alta, h: [0, 0.45, 0], ...par(k => chao(k * 0.17, 0.44, 0, [k * 0.6, 0, -1])), ...pes(k => pe(k * 0.1, -0.9, { cal: 72, p: [0, -1, 0.2] })), arco: { r: 0.12 } };
+const mPrancha = { ...alta, h: [0, 0.45, 0.05], ...par(k => chao(k * 0.17, 0.44, 0, [k * 0.6, 0, -1])), ...pes(k => pe(k * 0.1, -0.9, { cal: 72, p: [0, -1, 0.2] })), arco: { r: 0.12 } };
 const mPasso = { ...lizBase, h: [0, 0.43, -0.07], hr: [66, 0, 0], cr: [80, 0, 0], nr: [66, 0, 0], L: chao(0.15, 0.44, 0, [1, 0, -0.6]), R: chao(-0.13, 0.46, 0, [-0.5, 0, -1]), arco: { r: 0.12 } };
 const mAbre = { ...lizAbre, R: { ...lizAbre.R, w: [-0.12, 1.27, 0.3] } };
 // 46 elevação de quadril a partir dos calcanhares
@@ -307,6 +307,42 @@ const [f6a, f6b] = qa(k => punho(k * -0.075, 0.2 + k * 0.045, [k * 0.3, 0, -1], 
 const [f7a, f7b] = fj(k => punho(k * 0.25, 0.23, [-k, 0, 0], [k * 0.5, 0, -1]), 0.03);
 const [f8a, f8b] = fj(k => chao(k * 0.22, 0.27, 0, [k * 0.8, 0, -0.8]));
 const f8c = { ...f8a, h: [0, 0.53, -0.55], hr: [100, 0, 0], cr: [112, 0, 0], nr: [122, 0, 0] };
+
+// ---------- corpo todo em 21 minutos ----------
+// 58 corrida parada, joelho alto (joelho esquerdo no alto)
+const passo2 = (o = {}) => ({ h: [0, 0.985, 0], hr: [4, 0, 0], cr: [4, 0, 0], nr: [0, 0, 0], ...par(k => solta([k * 0.27, 1.12, 0.16], [k * 0.4, -0.6, -1], 0)), ...pes(k => pe(k * 0.1, 0.09, { cal: 26, p: [k * 0.1, 0, 1] })), ...o });
+const corre = { h: [0, 1.03, 0], hr: [-4, 0, 0], cr: [2, -5, 0], nr: [0, 0, 0], R: solta([-0.2, 1.3, 0.32], [-0.5, -1, -0.3], 0), L: solta([0.3, 1.04, -0.08], [0.3, 0, -1], 0),
+  l: { b: [0.11, 0.55, 0.3], f: [0, -0.4, 0.92], u: [0, 0.92, 0.4], p: [0.12, 0.6, 1] }, r: pe(-0.09, 0.08, { cal: 24, p: [-0.05, 0, 1] }) };
+// 59 soldadinho: perna esquerda estendida à frente, braço direito acompanha
+const soldado = { h: [0, 1.0, -0.05], hr: [-6, 6, 0], cr: [2, 14, 0], nr: [2, 0, 0], R: solta([-0.2, 1.16, 0.4], [-0.6, -1, -0.1], 0), L: solta([0.32, 1.02, -0.26], [0.3, 0, -1], -40),
+  l: noAr(0.1, 0.52, 0.27, 42, [0, 0.5, 1]), r: pe(-0.1, 0.02, { cal: 16, p: [-0.05, 0, 1] }) };
+const soldMeio = passo2({ h: [0, 1.0, -0.02], ...par(k => solta([k * 0.3, 0.95, 0.1], [k * 0.4, 0, -1], k * -40)) });
+// 60 flexão completa: mãos e pés parados, corpo em uma linha só
+const fx = (b) => ({ h: [0, b ? 0.21 : 0.447, b ? -0.107 : -0.152], hr: [b ? 86 : 71, 0, 0], cr: [b ? 86 : 71, 0, 0], nr: [b ? 74 : 62, 0, 0], ...par(k => chao(k * 0.27, 0.24, 0, [k, 0.5, -0.8])), ...pes(k => pe(k * 0.1, -1.11, { cal: b ? 80 : 72, p: [0, -1, 0.15] })) });
+// 61 agachamento combate: base de avanço parada, perna direita à frente
+const combate = (b) => ({ h: [0, b ? 0.49 : 0.87, b ? -0.03 : 0], hr: [b ? 4 : 2, 0, 0], cr: [b ? 8 : 4, 0, 0], nr: [2, 0, 0], ...orelhas(), r: pe(-0.13, 0.44, { vira: -6, p: [-0.1, 0.3, 1] }),
+  l: b ? { ...pe(0.12, -0.42, { cal: 62 }), j: [0.12, 0.075, -0.04] } : pe(0.12, -0.42, { cal: 48, p: [0.05, -0.3, 1] }) });
+// 62 prancha com chute lateral: apoia a mão esquerda, a perna esquerda passa por baixo e estica para a direita
+const clBase = { h: [0, 0.5, -0.32], hr: [74, 0, 0], cr: [82, 0, 0], nr: [54, 0, 0], ...par(k => chao(k * 0.21, 0.26, 0, [k * 0.6, 0, -1])), ...pes(k => pe(k * 0.14, -0.5, { cal: 56, p: [k * 0.25, -0.3, 1] })) };
+const clPassa = { h: [0.02, 0.44, -0.2], hr: [56, -30, 0], cr: [70, -26, 0], nr: [40, -30, 0], L: clBase.L, R: solta([-0.32, 0.62, 0.3], [-1, 0.2, -0.4], 0),
+  l: { b: [-0.14, 0.18, -0.14], f: [-0.6, -0.2, 0.75], u: [-0.1, 0.97, 0.2], p: [-0.3, 0.5, 1] }, r: pe(-0.18, -0.46, { cal: 44, vira: -34, p: [-0.7, 0.1, 0.8] }) };
+const clChuta = { h: [0.02, 0.36, -0.14], hr: [30, -62, 0], cr: [52, -54, 0], nr: [18, -62, 0], L: clBase.L, R: { ref: 'cabeca', w: [-0.17, 0.02, 0.0], p: [-1, 0.1, 0.1], f: [0.25, 1, -0.2], n: [1, -0.2, 0], c: 8 },
+  l: { b: [-0.82, 0.4, 0.06], f: [-0.3, 0.95, 0], u: [0.95, 0.3, 0], p: [-0.3, 1, 0.2] }, r: pe(-0.24, -0.42, { cal: 26, vira: -58, p: [-1, 0.4, 0.4] }) };
+// 64 agachamento sumô com polichinelo
+const spMeio = { h: [0, 0.72, -0.08], hr: [18, 0, 0], cr: [16, 0, 0], nr: [6, 0, 0], ...par(k => solta([k * 0.7, 1.12, 0.2], [k * 0.3, -1, -0.3], 0)), ...sumo() };
+const spAlto = { h: [0, 0.915, -0.03], hr: [2, 0, 0], cr: [-2, 0, 0], nr: [-4, 0, 0], ...par(k => solta([k * 0.12, 1.77, 0.08], [k, 0, 0.1], 0)), ...sumo() };
+// 65 anjo inverso: de bruços, braços fazem meia volta sem encostar
+const anjo = (w, f, p) => ({ h: [0, 0.12, -0.12], hr: [90, 0, 0], cr: [66, 0, 0], nr: [58, 0, 0], solo: 1, ...par(k => ({ w: [k * w[0], w[1], w[2]], p: [k * p[0], p[1], p[2]], f: [k * f[0], f[1], f[2]], n: [0, -1, 0], c: 2 })), ...pes(k => ({ ref: 'quadril', b: [k * 0.1, -1.0, -0.07], f: [0, -1, -0.1], u: [0, 0.1, -1], p: [k * 0.3, 0, 1] })) });
+const anFrente = anjo([0.2, 0.36, 0.92], [0, 0.1, 1], [1, 0, 0]), anLado = anjo([0.76, 0.3, 0.32], [1, 0, 0], [0, 0.1, -1]), anTras = anjo([0.32, 0.23, -0.24], [0.1, 0, -1], [1, 0.1, 0]);
+// 66 deslocamento lateral com toque no pé (para a esquerda, mão direita no pé esquerdo)
+const dlToca = { h: [0.34, 0.47, -0.2], hr: [56, 12, 0], cr: [90, 24, 0], nr: [46, 14, 0], R: { w: [0.6, 0.2, 0.17], p: [-0.6, 0.5, 0], f: [0.4, -1, 0.1], n: [0.3, 0, -1], c: 4 }, L: solta([0.8, 0.56, -0.16], [0.6, 0.2, -1], -40),
+  l: pe(0.68, 0.12, { vira: 22, p: [0.5, 0, 1] }), r: pe(-0.08, 0.08, { vira: -16, p: [-0.3, 0, 1] }) };
+const dlMeio = { h: [0, 0.9, -0.05], hr: [14, 0, 0], cr: [16, 0, 0], nr: [4, 0, 0], ...par(k => solta([k * 0.32, 1.02, 0.22], [k, 0, -0.8], k * -30)), ...pes(k => pe(k * 0.17, 0.1, { vira: k * 12, cal: 12, p: [k * 0.2, 0, 1] })) };
+// 67 meio burpee: agacha, prancha, flexão, volta e fica em pé
+const mbPe = { h: [0, 0.99, 0], hr: [2, 0, 0], cr: [2, 0, 0], nr: [0, 0, 0], ...par(k => solta([k * 0.3, 0.88, 0.06], [k * 0.4, 0, -1], k * -70)), ...pes(k => pe(k * 0.13, 0.08, { vira: k * 8, p: [k * 0.1, 0, 1] })) };
+const mbMaos = () => par(k => chao(k * 0.27, 0.24, 0, [k, 0.3, -0.8]));
+const mbAgacha = { h: [0, 0.46, -0.24], hr: [62, 0, 0], cr: [84, 0, 0], nr: [54, 0, 0], ...mbMaos(), ...pes(k => pe(k * 0.13, 0.06, { cal: 36, vira: k * 8, p: [k * 0.1, 0.3, 1] })) };
+const mbAlto = com(fx(0), { arco: { l: 0.09, r: 0.09 } }), mbVolta = com(mbAgacha, { arco: { l: 0.09, r: 0.09 } });
 
 const q = (pose, d, e) => ({ pose, d, e });
 const E = espelhar;
@@ -360,7 +396,7 @@ export const MOVIMENTOS = [
   { id: 'deadarms', capa: 0, nome: 'Rotação de tronco (Dead Arms)', dica: 'Gire o tronco e deixe os braços pesados, batendo soltos no corpo.', vista: [0.15, 0.15, 1], q: [q(dGira(1), 0.38, 'sobe'), pausa(dGira(1), 0.06), q(dMeio, 0.34, 'desce'), q(dGira(-1), 0.38, 'sobe'), pausa(dGira(-1), 0.06), q(dMeio, 0.34, 'desce')] },
   { id: 'saida-quadril', capa: 1, nome: 'Saída de quadril', dica: 'Em quatro apoios, tire uma mão e passe a perna por baixo para o lado oposto. Volte e alterne.', vista: [0.35, 0.3, 1], q: [chuta, E(chuta)].flatMap(x => [q(urso, 0.5), q(x, 0.5), pausa(x, 0.35)]) },
   { id: 'afundo-bracos', capa: 2, nome: 'Afundo com elevação dos braços', dica: 'Desça de lado, gire o quadril e termine no afundo com os braços ao alto.', lados: 2, frente: ['Para a esquerda', 'Para a direita'], vista: [0.15, 0.15, 1], q: [q(eLateral, 1), pausa(eLateral, 0.25), q(eMeio, 0.5, 'desce'), q(eAlto, 0.6, 'sobe'), pausa(eAlto, 0.9), q(eMeio, 0.6, 'desce')] },
-  { id: 'escaladores', capa: 0, nome: 'Escaladores', dica: 'Mãos firmes no chão. Traga um joelho ao peito e troque rápido, sem subir o quadril.', vista: [0.95, 0.25, 0.6], q: [q(escala, 0.3), q(E(escala), 0.3)] },
+  { id: 'escaladores', capa: 0, reps: 2, nome: 'Escaladores', dica: 'Mãos firmes no chão. Traga um joelho ao peito e troque rápido, sem subir o quadril.', vista: [0.95, 0.25, 0.6], q: [q(escala, 0.3), q(E(escala), 0.3)] },
   { id: 'extensao-l', capa: 0, nome: 'Extensões em L', dica: 'Sentado, mãos ao lado do quadril. Estique as pernas sem encostar no chão e recolha.', vista: [0.9, 0.25, 0.8], q: [q(eLonga, 0.4), pausa(eLonga, 0.08), q(eCurta, 0.4), pausa(eCurta, 0.06)] },
   { id: 'calcanhares', capa: 0, nome: 'Toque nos calcanhares', dica: 'Ombros fora do chão. Incline o tronco e alcance um calcanhar de cada vez.', vista: [0.95, 0.6, 0.4], q: [q(calcLado, 0.45), pausa(calcLado, 0.06), q(E(calcLado), 0.45), pausa(E(calcLado), 0.06)] },
   { id: 'bicicleta', capa: 0, nome: 'Abdominal bicicleta', dica: 'Cotovelo encontra o joelho oposto enquanto a outra perna estica. Movimento controlado.', vista: [1, 0.35, 0.45], q: [bici, E(bici)].flatMap(x => [q(x, 0.35, 'sobe'), pausa(x, 0.08), q(biciMeio, 0.25, 'desce')]) },
@@ -382,7 +418,17 @@ export const MOVIMENTOS = [
   { id: 'fj-punhos-abertos', capa: 0, nome: 'Punhos afastados, cabeça desce', dica: 'Em quatro apoios, punhos bem abertos. Dobre os cotovelos para fora e leve a cabeça na direção do chão.', vista: [0.75, 0.3, 0.85], q: flexao(f5a, f5b) },
   { id: 'fj-punhos-cruzados', capa: 0, nome: 'Punhos cruzados', dica: 'Em quatro apoios, cruze os antebraços e apoie os punhos. Dobre os cotovelos e empurre.', vista: [0.75, 0.3, 0.85], q: flexao(f6a, f6b) },
   { id: 'fj-punhos', capa: 0, nome: 'Flexão com punhos fechados', dica: 'Flexão de joelhos sobre os punhos, com as palmas viradas uma para a outra.', vista: [0.75, 0.3, 0.85], q: flexao(f7a, f7b) },
-  { id: 'fj-recua', capa: 4, nome: 'Flexão com recuo', dica: 'Faça a flexão, suba e leve o quadril para trás até alongar os braços. Volte e repita.', vista: [0.75, 0.3, 0.85], q: [q(f8b, 0.65), pausa(f8b, 0.08), q(f8a, 0.55), q(f8c, 0.65), pausa(f8c, 0.2), q(f8a, 0.55)] }
+  { id: 'fj-recua', capa: 4, nome: 'Flexão com recuo', dica: 'Faça a flexão, suba e leve o quadril para trás até alongar os braços. Volte e repita.', vista: [0.75, 0.3, 0.85], q: [q(f8b, 0.65), pausa(f8b, 0.08), q(f8a, 0.55), q(f8c, 0.65), pausa(f8c, 0.2), q(f8a, 0.55)] },
+  { id: 'corrida', capa: 0, nome: 'Corrida parada', dica: 'Joelhos na altura do quadril, um de cada vez. Aterrisse na ponta dos pés, com os braços no ritmo.', reps: 2, vista: [0.6, 0.15, 1], q: [q(corre, 0.22, 'sobe'), q(passo2(), 0.17, 'desce'), q(E(corre), 0.22, 'sobe'), q(passo2(), 0.17, 'desce')] },
+  { id: 'soldadinho', capa: 0, nome: 'Soldadinho', dica: 'Chute a perna quase esticada à frente e troque com um saltinho. O braço contrário acompanha.', reps: 2, vista: [1, 0.15, 0.55], q: [q(soldado, 0.25, 'sobe'), q(soldMeio, 0.19, 'desce'), q(E(soldado), 0.25, 'sobe'), q(soldMeio, 0.19, 'desce')] },
+  { id: 'flexao', capa: 0, nome: 'Flexão', dica: 'Mãos um pouco além dos ombros. Desça o corpo inteiro em uma linha só e empurre o chão.', reps: 1, vista: [0.75, 0.3, 0.85], q: flexao(fx(0), fx(1)) },
+  { id: 'combate', capa: 0, nome: 'Agachamento combate', dica: 'Pés parados, um à frente do outro. Desça até o joelho de trás quase tocar o chão e suba.', lados: 2, reps: 1, frente: ['Perna direita à frente', 'Perna esquerda à frente'], vista: [-0.85, 0.16, 0.8], q: [q(combate(1), 0.6), pausa(combate(1), 0.08), q(combate(0), 0.55), pausa(combate(0), 0.1)] },
+  { id: 'chute-lateral', capa: 2, nome: 'Prancha com chute lateral', dica: 'Quatro apoios, joelhos no ar. Tire uma mão, passe a perna por baixo e estique para o lado. Volte e troque.', reps: 2, vista: [0.12, 0.32, 1], q: [x => x, E].flatMap(L => [q(L(clBase), 0.32), q(L(clPassa), 0.3), q(L(clChuta), 0.34), pausa(L(clChuta), 0.12), q(L(clPassa), 0.32), q(L(clBase), 0.3), pausa(L(clBase), 0.06)]) },
+  { id: 'joelho-cotovelo', capa: 1, nome: 'Joelho no cotovelo', dica: 'Mãos na cabeça. Agache e, na subida, leve o joelho ao cotovelo do outro lado. Alterne.', reps: 2, vista: [0.35, 0.15, 1], q: [cJoelho, E(cJoelho)].flatMap(x => [q(cAgacha, 0.5), q(x, 0.55, 'sobe'), pausa(x, 0.08), q(cPe, 0.33, 'desce')]) },
+  { id: 'sumo-polichinelo', capa: 3, nome: 'Agachamento sumô com polichinelo', dica: 'Pernas abertas. Desça com as mãos ao chão, suba e abra os braços por fora até o alto.', reps: 1, vista: [0.25, 0.15, 1], q: [q(spMeio, 0.38), q(sBaixo, 0.38), q(spMeio, 0.38), q(spAlto, 0.4), pausa(spAlto, 0.08)] },
+  { id: 'anjo', capa: 0, nome: 'Anjo inverso', dica: 'De bruços, peito e pés fora do chão. Leve os braços da frente até o quadril, por fora, sem encostar.', reps: 1, vista: [0.8, 0.5, 0.9], q: [q(anFrente, 0.55), pausa(anFrente, 0.1), q(anLado, 0.55), q(anTras, 0.55), pausa(anTras, 0.1), q(anLado, 0.55)] },
+  { id: 'desloca-toque', capa: 0, nome: 'Deslocamento com toque no pé', dica: 'Passo largo para o lado, agache e toque o pé com a mão contrária. Suba, deslize e troque.', reps: 2, vista: [0.12, 0.2, 1], q: [x => x, E].flatMap(L => [q(L(dlToca), 0.55), pausa(L(dlToca), 0.1), q(dlMeio, 0.5)]) },
+  { id: 'meio-burpee', capa: 2, nome: 'Meio burpee', dica: 'Mãos ao chão, pule para a prancha e faça uma flexão. Pule de volta e fique em pé, sem saltar.', reps: 1, vista: [0.95, 0.24, 0.7], q: [q(mbAgacha, 0.6), q(mbAlto, 0.45), q(fx(1), 0.45), pausa(fx(1), 0.06), q(fx(0), 0.45), q(mbVolta, 0.45), q(mbPe, 0.6), pausa(mbPe, 0.15)] }
 ];
 // ritmo: alguns trechos do vídeo eram rápidos demais para acompanhar. Multiplica a duração de cada trecho.
 const RITMO = {

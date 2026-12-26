@@ -20,5 +20,7 @@ export const SEQUENCIAS = [
   { id: 'costas4', nome: '4 minutos para as costas', tipo: 'Mobilidade', autor: '@brazilcalisthenics', url: 'https://www.instagram.com/reel/Dg_KthtBSzy/', modo: 'tempo', capa: 'melhor-alongamento',
     itens: [{ m: 'melhor-alongamento', reps: 10 }, { m: 'quadril-calcanhar', reps: 15 }, { m: 'bebe-feliz', seg: 30 }, { m: 'ponta-pe', reps: 20 }] },
   { id: 'flexoes', nome: 'Parte de cima em casa', tipo: 'Força', autor: '@a_k_da_don', url: 'https://www.instagram.com/reel/Df5QmKcK_nN/', modo: 'tempo', voltas: 2, descanso: 60, capa: 'fj-frente',
-    itens: ['fj-frente', 'fj-fora', 'fj-juntas', 'fj-cotovelos', 'fj-punhos-abertos', 'fj-punhos-cruzados', 'fj-punhos', 'fj-recua'].map(m => ({ m, seg: 40 })) }
+    itens: ['fj-frente', 'fj-fora', 'fj-juntas', 'fj-cotovelos', 'fj-punhos-abertos', 'fj-punhos-cruzados', 'fj-punhos', 'fj-recua'].map(m => ({ m, seg: 40 })) },
+  { id: 'corpo21', nome: 'Corpo todo em 21 minutos', tipo: 'Força e fôlego', autor: '@gorickrun', url: 'https://www.instagram.com/reel/DhX9iHYhUcf/', modo: 'rodadas', min: 21, capa: 'joelho-cotovelo',
+    itens: [['corrida', 50], ['soldadinho', 50], ['agacha-twist', 12], ['flexao', 10], ['escaladores', 12], ['combate', 12], ['chute-lateral', 12], ['joelho-cotovelo', 12], ['sumo-polichinelo', 12], ['anjo', 12], ['desloca-toque', 12], ['meio-burpee', 12]].map(([m, reps]) => ({ m, reps })) }
 ];
