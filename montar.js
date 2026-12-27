@@ -1,8 +1,8 @@
 // Gera na raiz os arquivos que vão ao ar, a partir de fonte/. Uso: npm install && npm run montar
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),R=path.join(__dirname,'fonte'),N=path.join(__dirname,'node_modules')+'/',sharp=require(N+'sharp'),es=require(N+'esbuild'),S=__dirname+'/';
-(async()=>{for(const f of ['m','me','fontes','icones',...fs.readdirSync(S).filter(f=>/^parte-.*\.js$/.test(f))])fs.rmSync(S+f,{recursive:true,force:true});for(const d of ['m','me','fontes','icones'])fs.mkdirSync(S+d,{recursive:true});
+(async()=>{for(const f of ['som','m','me','fontes','icones',...fs.readdirSync(S).filter(f=>/^parte-.*\.js$/.test(f))])fs.rmSync(S+f,{recursive:true,force:true});for(const d of ['som','m','me','fontes','icones'])fs.mkdirSync(S+d,{recursive:true});
 await es.build({entryPoints:[R+'/app/app.js',R+'/pwa/instalar.js'],bundle:true,splitting:true,format:'esm',minify:true,target:'es2022',outdir:S,entryNames:'[name]',chunkNames:'parte-[hash]',alias:{'three/addons':N+'three/examples/jsm','three':N+'three/build/three.module.js'},legalComments:'none'});
-for(const d of ['m','me'])for(const f of fs.readdirSync(R+'/app/'+d))fs.copyFileSync(R+'/app/'+d+'/'+f,S+d+'/'+f);
+for(const d of ['som','m','me'])for(const f of fs.readdirSync(R+'/app/'+d))fs.copyFileSync(R+'/app/'+d+'/'+f,S+d+'/'+f);
 fs.copyFileSync(R+'/app/boneco.glb',S+'boneco.glb');for(const f of ['figtree','gabarito'])fs.copyFileSync(N+`@fontsource-variable/${f}/files/${f}-latin-wght-normal.woff2`,S+`fontes/${f}.woff2`);
 fs.writeFileSync(S+'estilo.css',(await es.transform(fs.readFileSync(R+'/pwa/instalar.css','utf8')+fs.readFileSync(R+'/app/estilo.css','utf8'),{loader:'css',minify:true})).code);
 const m=`<path d='M13 48V37a8.5 8.5 0 0 1 17 0v11M30 37a10.5 10.5 0 0 1 21 0v11' fill='none' stroke='#d8f0ea' stroke-width='7' stroke-linecap='round'/><circle cx='21.5' cy='17' r='5.5' fill='#ff6a4a'/>`;
@@ -40,6 +40,7 @@ fs.writeFileSync(S+'index.html',`<!DOCTYPE html>
 </html>
 `);
 fs.writeFileSync(S+'LICENCAS.txt',`Boneco: escultura própria sobre as proporções de um corpo MakeHuman / MPFB2, CC0 1.0 (domínio público).
+Trilha sonora: composição própria. Instrumentos gravados: VCSL (Versilian Studios), Virtuosity Drums, Karoryfer Samples (Big Rusty Drums, Growlybass, Shinyguitar), todos CC0 1.0.
 three.js: licença MIT, Copyright 2010-2024 three.js authors. https://github.com/mrdoob/three.js/blob/master/LICENSE
 Fontes Figtree e Gabarito: SIL Open Font License 1.1. https://openfontlicense.org
 `);fs.writeFileSync(S+'.nojekyll','');

@@ -1,0 +1,1 @@
+Receita das faixas. Precisa das coleções CC0 citadas em LICENCAS.txt na pasta inst/ ao lado. Uso: python3 faixas.py ladeira; depois python3 mapa.py.

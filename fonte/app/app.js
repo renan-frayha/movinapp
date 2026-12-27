@@ -1,5 +1,6 @@
 import { espelhar } from './poses.js';
 import { MOVIMENTOS } from './movimentos.js';
+import { criarTrilha, FAIXAS, NOME, planoDe, naBatida, compasso } from './trilha.js';
 import { SEQUENCIAS } from './sequencias.js';
 import { FAMILIAS, MOMENTOS, ORIGENS, PESQUISA, REGIOES, NIVEIS, FICHAS, SEQ_INFO, SEQ_PROPRIAS } from './conteudo.js';
 
@@ -10,7 +11,7 @@ const FAM = por(FAMILIAS), HORA = por(MOMENTOS), ORI = por(ORIGENS), SEQS = [...
 const cor = m => FAM[m.fam].cor;
 
 // ---------- peças ----------
-const IC = { corpo: 'M12 2.8a2.600 2.600 0 1 1 0 5.200 2.600 2.600 0 0 1 0-5.200zM5.500 11.500c4 1 9 1 13 0M10 12.200V16l-1.500 5.200M14 12.200V16l1.500 5.200M10 16h4', treinar: 'M7 4.5v15l12.5-7.5z', movimentos: 'M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z', estudar: 'M12 6.5C10 5 7 4.6 3.5 5v13.5c3.500-.4 6.500 0 8.500 1.500 2-1.500 5-1.900 8.500-1.500V5C17 4.600 14 5 12 6.500zM12 6.500V20', volta: 'M15 5l-7 7 7 7', fecha: 'M6 6l12 12M18 6L6 18', salvo: 'M6.500 4h11v16.500L12 16.500l-5.500 4z', girar: 'M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z', voz: 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11', mudo: 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5', pausa: 'M8 5v14M16 5v14', ant: 'M18 5.500v13L8.500 12zM6 5.500v13', prox: 'M6 5.500v13l9.500-6.500zM18 5.500v13', lista: 'M8.500 6.500H20M8.500 12H20M8.500 17.500H20M4 6.500h.01M4 12h.01M4 17.500h.01', sol: 'M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400', lua: 'M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z', feito: 'M5 12.500l4.500 4.500L19 7.500', busca: 'M11 4.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13zM16 16l4.500 4.500', abre: 'M6 9.500l6 6 6-6', refaz: 'M4 12a8 8 0 1 0 2.500-5.800M4 3v4.500h4.500' };
+const IC = { nota: 'M9 18.200V6l10-2.200v12.200M9 18.200a2.700 2.700 0 1 1-5.400 0 2.700 2.700 0 0 1 5.400 0zM19 16a2.700 2.700 0 1 1-5.400 0 2.700 2.700 0 0 1 5.400 0z', corpo: 'M12 2.8a2.600 2.600 0 1 1 0 5.200 2.600 2.600 0 0 1 0-5.200zM5.500 11.500c4 1 9 1 13 0M10 12.200V16l-1.500 5.200M14 12.200V16l1.500 5.200M10 16h4', treinar: 'M7 4.5v15l12.5-7.5z', movimentos: 'M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z', estudar: 'M12 6.5C10 5 7 4.6 3.5 5v13.5c3.500-.4 6.500 0 8.500 1.500 2-1.500 5-1.900 8.500-1.500V5C17 4.600 14 5 12 6.500zM12 6.500V20', volta: 'M15 5l-7 7 7 7', fecha: 'M6 6l12 12M18 6L6 18', salvo: 'M6.500 4h11v16.500L12 16.500l-5.500 4z', girar: 'M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z', voz: 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11', mudo: 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5', pausa: 'M8 5v14M16 5v14', ant: 'M18 5.500v13L8.500 12zM6 5.500v13', prox: 'M6 5.500v13l9.500-6.500zM18 5.500v13', lista: 'M8.500 6.500H20M8.500 12H20M8.500 17.500H20M4 6.500h.01M4 12h.01M4 17.500h.01', sol: 'M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400', lua: 'M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z', feito: 'M5 12.500l4.500 4.500L19 7.500', busca: 'M11 4.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13zM16 16l4.500 4.500', abre: 'M6 9.500l6 6 6-6', refaz: 'M4 12a8 8 0 1 0 2.500-5.800M4 3v4.500h4.500' };
 function ic(n) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', IC[n]); if (['treinar', 'ant', 'prox'].includes(n)) p.setAttribute('fill', 'currentColor'); s.append(p); return s; }
 function h(tag, p = {}, ...f) {
   const [t, ...cl] = tag.split('.'), o = document.createElement(t); if (cl.length) o.className = cl.join(' ');
@@ -27,7 +28,7 @@ const linha = m => h('a.lin', { href: '#mov-' + m.id, c: cor(m) }, h('div.ft', {
 const mini = m => h('a.cz', { href: '#mov-' + m.id, c: cor(m) }, h('div.t', {}, h('h3', {}, m.nome)), foto(m.id));
 
 // ---------- guardado neste aparelho ----------
-let G = { salvos: [], feitos: {}, voz: true, dias: [], tema: '', corpo: '', parado: null }; try { G = { ...G, ...JSON.parse(localStorage.getItem('movimento') || '{}') }; } catch (e) {}
+let G = { salvos: [], feitos: {}, voz: true, dias: [], tema: '', corpo: '', parado: null, som: { on: true, vol: .8, faixa: {} } }; try { G = { ...G, ...JSON.parse(localStorage.getItem('movimento') || '{}') }; } catch (e) {}
 const guardar = () => { try { localStorage.setItem('movimento', JSON.stringify(G)); } catch (e) {} };
 const faz = t => { const d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5); return d < 1 ? 'Feita hoje' : d === 1 ? 'Feita ontem' : `Feita há ${d} dias`; };
 
@@ -40,6 +41,25 @@ escuro.addEventListener('change', tema);
 // cor do boneco: vale para o 3D e para as miniaturas de todas as telas
 function botaoCorpo() { const b = botao('corpo', '', () => { G.corpo = G.corpo === 'escuro' ? 'claro' : 'escuro'; guardar(); tema(); document.querySelectorAll('img[data-foto]').forEach(i => { i.src = arqFoto(i.dataset.foto); }); ver(); }), ver = () => { b.title = G.corpo === 'escuro' ? 'Usar boneco claro' : 'Usar boneco escuro'; b.setAttribute('aria-label', b.title); }; ver(); return b; }
 function botaoTema() { const b = botao('sol', '', () => { G.tema = noite() ? 'dia' : 'noite'; guardar(); tema(); ver(); }), ver = () => { b.title = noite() ? 'Usar cores claras' : 'Usar cores noturnas'; b.setAttribute('aria-label', b.title); b.replaceChildren(ic(noite() ? 'sol' : 'lua')); }; ver(); return b; }
+
+// ---------- trilha sonora ----------
+const trilha = criarTrilha(); trilha.volume(G.som.vol);
+let audio; const somAberto = () => { try { audio ??= new AudioContext(); audio.resume(); trilha.liga(audio); } catch (e) {} };
+const famSeq = sq => SEQ_INFO[sq.id]?.fam || MOV[sq.itens[0].m].fam, faixasDe = sq => G.som.faixa[sq.id] ? [G.som.faixa[sq.id]] : planoDe(sq, famSeq(sq));
+const nomes = l => [...new Set(l)].map(x => NOME[x].nome).join(', ').replace(/, ([^,]*)$/, ' e $1');
+function folhaTrilha(sq, muda) { // liga, volume e escolha da faixa
+  const treinando = () => S.run && !!$('treino'), lista = h('ul'), chave = h('button.tri-chave', { type: 'button', role: 'switch', onclick: () => { G.som.on = !G.som.on; guardar(); ver(); muda?.(); } }, h('b', {}, 'Música no treino'), h('i')), vol = h('input', { type: 'range', min: 0, max: 100, value: Math.round(G.som.vol * 100), 'aria-label': 'Volume da música', oninput: () => { G.som.vol = vol.value / 100; trilha.volume(G.som.vol); guardar(); } });
+  const d = h('dialog.tri', { 'aria-label': 'Trilha sonora', onclick: e => { if (e.target === d) d.close(); } }, h('div.dt', {}, h('h2', {}, 'Trilha'), botao('fecha', 'Fechar', () => d.close())), h('div.tri-topo', {}, chave, h('label.tri-vol', {}, ic('voz'), vol)), lista);
+  const escolhe = id => { if (id) G.som.faixa[sq.id] = id; else delete G.som.faixa[sq.id]; guardar(); ver(); if (treinando()) muda?.(); else { muda?.(); somAberto(); trilha.previa(id || faixasDe(sq)[0]); } };
+  const item = (id, t, sub) => h('li', {}, h('button.tri-f', { type: 'button', 'aria-pressed': String((G.som.faixa[sq.id] || '') === id), onclick: () => escolhe(id) }, h('b', {}, t), h('span', {}, sub)));
+  function ver() { chave.setAttribute('aria-checked', G.som.on); lista.replaceChildren(item('', 'Indicada para este treino', nomes(planoDe(sq, famSeq(sq)))), ...FAIXAS.map(f => item(f.id, f.nome, f.estilo))); }
+  ver(); d.addEventListener('close', () => { if (!treinando()) trilha.cala(.4); d.remove(); }); document.body.append(d); d.showModal();
+}
+function secTrilha(sq) {
+  const t = h('p'), bt = h('button.pil.tri-ouvir', { type: 'button', onclick: () => { if (trilha.tocando()) { trilha.cala(.3); ver(); } else { somAberto(); bt.textContent = 'Carregando'; const f = faixasDe(sq)[0]; trilha.refaz = () => bt.isConnected && trilha.previa(f).then(ver); trilha.previa(f).then(ok => ok ? ver() : setTimeout(() => { if (!trilha.tocando() && bt.isConnected) bt.textContent = 'Sem internet para baixar'; }, 9000)); } } });
+  const ver = () => { const l = faixasDe(sq); t.textContent = `${nomes(l)}. ${[...new Set(l)].map(x => NOME[x].estilo).join('; ')}. A música cresce com o treino e respira nas trocas.`; bt.textContent = trilha.tocando() ? 'Parar' : 'Ouvir'; };
+  ver(); return h('section.sec', {}, h('h2', {}, 'Trilha'), t, h('div.quebra', { style: 'margin-top:12px;align-items:center' }, bt, h('button.lk', { type: 'button', onclick: () => folhaTrilha(sq, ver) }, 'Trocar música')));
+}
 
 // ---------- duração das sequências ----------
 const PREPARO = 5, TROCA = 4, ciclo = m => m.q.reduce((s, k) => s + k.d, 0);
@@ -157,6 +177,7 @@ function pSequencia(sq) {
       h('section', {}, h('h2', {}, 'O que você ganha'), h('ul.pt', {}, i.ganha.map(x => h('li', {}, x)))),
       h('section', {}, h('h2', {}, 'Melhor momento'), h('div.quebra', {}, i.mom.map(x => h('a.pil', { href: '#hora-' + x, style: 'display:inline-flex;align-items:center;text-decoration:none' }, HORA[x].nome)))),
       h('section.cuid.todo', {}, h('h2', {}, 'Antes de começar'), h('p', {}, i.leva))),
+    secTrilha(sq),
     sec('Movimentos', fmt, h('div.linhas', { style: 'margin-top:8px' }, sq.itens.map(x => { const a = linha(MOV[x.m]); a.classList.add('tem3'); a.append(h('em', {}, medidaItem(sq, x))); return a; }))),
     h('p', { class: 'sec mute peq', style: 'padding-top:24px' }, sq.url ? ['Referência: vídeo de ', h('a', { href: sq.url, target: '_blank', rel: 'noopener' }, sq.autor), '. Movimentos reconstruídos em 3D. Textos escritos para este app.'] : 'Sequência montada aqui, com movimentos da biblioteca.'),
     h('div.fixo', {}, h('a.pri', { href: '#fazer-' + sq.id }, ic('treinar'), 'Começar', h('span', {}, dura(sq))))];
@@ -208,28 +229,40 @@ function pReconhecer() {
 }
 
 // ---------- treino guiado ----------
-let SQ = null, ETAPAS = [], TOTAL = 0, VEL = [1], ROD = false, MISTO = false, t = 0, ult = 0, volta = 0, audio, lock;
+let SQ = null, ETAPAS = [], TOTAL = 0, VEL = [1], ROD = false, MISTO = false, t = 0, ult = 0, volta = 0, lock;
 const S = { i: 0, left: 30, run: false, prep: 0, ini: false, vel: 0, voz: G.voz, feito: 0, rel: 0, rod: 0, fim: false };
-function bipe(f, d) { if (!S.voz || !audio) return; const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = f; g.gain.setValueAtTime(.18, audio.currentTime); g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + d); o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + d); }
+const comMusica = () => G.som.on && trilha.tocando();
+function bipe(f, d) { if (!S.voz || !audio) return; const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = f; g.gain.setValueAtTime(comMusica() ? (d < .1 ? .07 : .14) : .18, audio.currentTime); g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + d); o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + d); }
 const vibra = x => { try { if (S.voz) navigator.vibrate?.(x); } catch (e) {} };
 const cala = () => { try { speechSynthesis.cancel(); } catch (e) {} };
-function fala(x) { if (S.voz) try { cala(); const u = new SpeechSynthesisUtterance(x); u.lang = 'pt-BR'; speechSynthesis.speak(u); } catch (e) {} }
+function fala(x) { if (S.voz) try { cala(); const u = new SpeechSynthesisUtterance(x); u.lang = 'pt-BR'; u.onend = u.onerror = () => trilha.voz(false); trilha.voz(true, 2 + x.length * .09); speechSynthesis.speak(u); } catch (e) {} }
 const lado = e => e.m.lados > 1 && e.n >= 0 ? e.m.frente[e.l] : '';
 const anuncio = e => e.reps ? (e.l ? 'Troque de lado. ' : e.m.nome + '. ') + (e.m.lados > 1 ? `${lado(e)}, ${e.reps} de cada lado` : e.reps + ' vezes') : e.l ? 'Troque de lado. ' + lado(e) : e.m.nome + '. ' + lado(e);
 async function acordado(on) { try { if (on) lock = await navigator.wakeLock?.request('screen'); else { lock?.release(); lock = null; } } catch (e) {} }
 const contadas = e => Math.min(e.reps, Math.floor(S.feito / e.porRep + 1e-6));
 const comecou = () => S.i > 0 || S.rod > 0 || (ROD ? S.feito > 0 || S.rel < SQ.min * 60 : S.feito > 0 || S.left < ETAPAS[0].seg);
+// qual faixa toca agora: muda a cada rodada, a cada volta ou ao longo da lista
+function faixaAgora(mais = 0) { const l = faixasDe(SQ), e = ETAPAS[S.i]; return l[(ROD ? S.rod + mais : SQ.voltas ? e.v + mais : Math.min(l.length - 1, Math.floor(Math.max(0, e.n) / SQ.itens.length * l.length) + mais)) % l.length]; }
+const rodar = () => G.som.on ? naBatida(faixaAgora(), ciclo(ETAPAS[S.i].m), VEL[S.vel]) : VEL[S.vel];
+const pausaCerta = s => { if (!G.som.on) return s; const c = compasso(faixaAgora()); return Math.max(1, Math.round(s / c)) * c; };
+function musica(entrada) {
+  if (!G.som.on || !S.run || !$('treino') || document.hidden) return trilha.cala(); somAberto(); trilha.refaz = () => musica(); const e = ETAPAS[S.i], id = faixaAgora();
+  if (S.prep > 0) trilha.espera(id, S.prep, !S.ini); else if (e.n < 0) trilha.descanso(id, S.left);
+  else { const ult = ROD ? S.rel <= 61 : S.i === ETAPAS.length - 1, forca = ult && !(SQ.id === 'noite') ? 1 : ROD ? Math.min(.95, .25 + .5 * S.i / ETAPAS.length + .25 * (1 - S.rel / (SQ.min * 60))) : S.i / ETAPAS.length; trilha.etapa(id, e.reps ? S.feito / rodar() : e.seg - S.left, forca, entrada); }
+  const px = faixaAgora(1); if (px !== id) trilha.carrega(px).catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if ($('treino') && S.run) document.hidden ? trilha.cala() : musica(); else if (document.hidden) trilha.cala(); });
 function pTreino(sq, salvo) {
   SQ = sq; ROD = sq.modo === 'rodadas'; MISTO = !ROD && sq.itens.some(x => x.reps); ETAPAS = etapasDe(sq); TOTAL = ETAPAS.reduce((s, e) => s + e.seg, 0); VEL = ROD || MISTO ? [1, .75, .5] : [1, .5, .25];
   Object.assign(S, { run: false, vel: 0, rod: 0, rel: ROD ? sq.min * 60 : 0, i: 0, left: ETAPAS[0].seg, feito: 0, prep: 0, ini: false, fim: false }); if (salvo && ETAPAS[salvo.i]) Object.assign(S, salvo.s, { i: salvo.i }); if (G.parado?.sq === sq.id) { G.parado = null; guardar(); } t = 0;
   const dlg = h('dialog', { id: 'lista', 'aria-label': 'Movimentos da sequência', onclick: e => { if (e.target === dlg) dlg.close(); } }, h('div.dt', {}, h('h2', {}, 'Movimentos'), botao('fecha', 'Fechar lista', () => dlg.close())), h('ul', {}, sq.itens.map((x, k) => h('li', {}, h('button.lin.tem3', { type: 'button', c: cor(MOV[x.m]), onclick: () => { const v = ETAPAS[S.i].v; ir(ETAPAS.findIndex(e => e.n === k && e.v === v), S.run); dlg.close(); } }, h('div.ft', {}, foto(x.m)), h('div', {}, h('b', {}, MOV[x.m].nome)), h('em', {}, medidaItem(sq, x)))))));
   const v = h('section.treino', { id: 'treino' }, h('div.seg', { id: 'seg', 'aria-hidden': true }, (ROD ? [0] : ETAPAS).map(e => { const i = h('i', {}, h('b')); if (e) i.style.flexGrow = e.seg; return i; })),
     h('div.cima', {}, botao('fecha', 'Sair do treino', voltar), h('p', { id: 'step' }), botao('lista', 'Ver movimentos', () => dlg.showModal()), botao('voz', 'Som e voz', () => { S.voz = G.voz = !S.voz; guardar(); if (!S.voz) cala(); pinta(); }, { id: 'voz' })),
-    palco(ETAPAS[S.i].m.id, null, (c, b) => { c.montar(b, () => t); c.toque('none'); por3d(); }, [h('div', { id: 'prep', hidden: true }), h('div.lateral', {}, girar(), botaoCorpo(), h('button.sbt', { id: 'spd', type: 'button', title: ROD || MISTO ? 'Ritmo da contagem' : 'Velocidade da demonstração', onclick: () => { S.vel = (S.vel + 1) % VEL.length; pinta(); } }))]),
+    palco(ETAPAS[S.i].m.id, null, (c, b) => { c.montar(b, () => t); c.toque('none'); por3d(); }, [h('div', { id: 'prep', hidden: true }), h('div.lateral', {}, botao('nota', 'Trilha sonora', () => folhaTrilha(sq, () => { pinta(); musica(); }), { id: 'nota' }), girar(), botaoCorpo(), h('button.sbt', { id: 'spd', type: 'button', title: ROD || MISTO ? 'Ritmo da contagem' : 'Velocidade da demonstração', onclick: () => { S.vel = (S.vel + 1) % VEL.length; pinta(); if (ETAPAS[S.i].reps && S.run) musica(); } }))]),
     h('div.baixo', {}, h('h1', { id: 'name', tabindex: -1 }), h('p', { id: 'lado' }), h('p', { id: 'dica' }),
       h('div.ctl', {}, botao('ant', 'Movimento anterior', () => { const e = ETAPAS[S.i]; ir((e.reps ? S.feito > 2 : S.left < e.seg - 2) ? S.i : S.i - 1, S.run); }, { id: 'prev' }), h('div.cont', {}, h('span', { id: 'num' }), h('span', { id: 'uni' })), botao('prox', 'Próximo movimento', () => { if (ROD || S.i < ETAPAS.length - 1) ir(S.i + 1, S.run); }, { id: 'skip' })),
       h('button', { id: 'go', type: 'button', onclick: tocar }), h('div', { id: 'next' })), dlg);
-  ult = 0; cancelAnimationFrame(volta); volta = requestAnimationFrame(tique); return [v];
+  faixasDe(sq).slice(0, 2).forEach(f => G.som.on && trilha.carrega(f).catch(() => {})); ult = 0; cancelAnimationFrame(volta); volta = requestAnimationFrame(tique); return [v];
 }
 function por3d() { const e = ETAPAS[S.i]; if (cena) { cena.margem([.88, .86, -.9]); cena.mostrar(e.q, e.vista, e.m.reg, e.m.apoio); } }
 function pinta() {
@@ -239,7 +272,7 @@ function pinta() {
   const prox = S.fim ? '' : px ? 'Depois: ' + (px.l ? 'mesmo movimento, outro lado' : px.m.nome) : 'Último movimento';
   if ($('next').textContent !== prox) $('next').replaceChildren(...(prox ? [px && h('div.ft', { c: px.n < 0 ? 'var(--f-soltar)' : cor(px.m) }, foto(px.m.id)), h('span', {}, prox)].filter(Boolean) : []));
   const nome = S.run ? 'Pausar' : S.fim ? 'Recomeçar' : comecou() ? 'Continuar' : 'Começar'; if ($('go').title !== nome) { $('go').title = nome; $('go').setAttribute('aria-label', nome); $('go').replaceChildren(ic(S.run ? 'pausa' : S.fim ? 'refaz' : 'treinar'), nome); }
-  $('spd').textContent = String(VEL[S.vel]).replace('.', ',') + '×'; $('spd').setAttribute('aria-label', `${$('spd').title}: ${$('spd').textContent}`); $('voz').setAttribute('aria-pressed', S.voz); $('voz').replaceChildren(ic(S.voz ? 'voz' : 'mudo')); $('prep').hidden = !(S.prep > 0);
+  $('spd').textContent = String(VEL[S.vel]).replace('.', ',') + '×'; $('spd').setAttribute('aria-label', `${$('spd').title}: ${$('spd').textContent}`); $('nota').setAttribute('aria-pressed', G.som.on); $('voz').setAttribute('aria-pressed', S.voz); $('voz').replaceChildren(ic(S.voz ? 'voz' : 'mudo')); $('prep').hidden = !(S.prep > 0);
   [...$('lista').querySelectorAll('li')].forEach((li, k) => { li.className = k === e.n ? 'agora' : ''; }); relogio();
 }
 function relogio() {
@@ -249,28 +282,29 @@ function relogio() {
   if (S.fim) { $('num').textContent = ROD ? S.rod : ''; $('uni').textContent = ''; }
   else if (e.reps) { $('num').textContent = contadas(e); $('uni').textContent = `de ${e.reps}`; } else { $('num').textContent = Math.max(0, Math.ceil(S.left)); $('uni').textContent = 's'; }
 }
-function ir(k, avisa) {
+function ir(k, avisa, sobra = 0) {
   if (ROD && k >= ETAPAS.length) { S.rod++; k = 0; } else if (ROD && k < 0 && S.rod > 0) { S.rod--; k = ETAPAS.length - 1; }
-  S.i = Math.max(0, Math.min(ETAPAS.length - 1, k)); S.left = ETAPAS[S.i].seg; S.feito = 0; S.ini = false; S.fim = false; S.prep = (ROD || MISTO) && S.run ? TROCA : 0; if (S.prep) $('prep').textContent = TROCA;
-  pinta(); if (avisa) vibra(160); if (avisa) fala(anuncio(ETAPAS[S.i])); if (cena) { cena.cv.classList.add('troca'); setTimeout(() => { t = 0; cena.cv.classList.remove('troca'); if ($('treino')) por3d(); }, 170); }
+  S.i = Math.max(0, Math.min(ETAPAS.length - 1, k)); S.left = ETAPAS[S.i].seg; S.feito = 0; S.ini = false; S.fim = false; S.prep = (ROD || MISTO) && S.run ? pausaCerta(TROCA) : 0; if (S.prep) $('prep').textContent = Math.ceil(S.prep); if (S.prep) S.prep -= sobra; else S.left -= sobra; const nasceu = performance.now();
+  pinta(); if (avisa) vibra(160); if (avisa) fala(anuncio(ETAPAS[S.i])); if (cena) { cena.cv.classList.add('troca'); setTimeout(() => { t = S.run && !S.prep ? (performance.now() - nasceu) / 1000 * rodar() : 0; cena.cv.classList.remove('troca'); if ($('treino')) por3d(); }, 170); }
+  if (S.run) musica(true);
 }
 function tocar() {
-  try { audio ??= new AudioContext(); audio.resume(); } catch (e) {}
+  somAberto();
   if (S.fim) { S.rod = 0; S.rel = ROD ? SQ.min * 60 : 0; ir(0); }
   const novo = !comecou(); S.run = !S.run; acordado(S.run); if (!S.run) cala();
-  if (S.run && novo) { S.prep = PREPARO; S.ini = true; $('prep').textContent = PREPARO; fala('Prepare-se. ' + anuncio(ETAPAS[0])); } pinta();
+  if (S.run && novo) { S.prep = pausaCerta(PREPARO); S.ini = true; $('prep').textContent = Math.ceil(S.prep); fala('Prepare-se. ' + anuncio(ETAPAS[0])); } pinta(); musica();
 }
-function acabou(x) { S.run = false; S.fim = true; S.prep = 0; if (SEQ[SQ.id]) G.feitos[SQ.id] = Date.now(); if (!G.dias.includes(hoje0())) G.dias = [...G.dias, hoje0()].slice(-400); G.parado = null; guardar(); vibra([120, 80, 120, 80, 240]); fala(x); acordado(false); pinta(); }
+function acabou(x) { if (G.som.on) trilha.fim(faixaAgora()); S.run = false; S.fim = true; S.prep = 0; if (SEQ[SQ.id]) G.feitos[SQ.id] = Date.now(); if (!G.dias.includes(hoje0())) G.dias = [...G.dias, hoje0()].slice(-400); G.parado = null; guardar(); vibra([120, 80, 120, 80, 240]); fala(x); acordado(false); pinta(); }
 function passo(dt) {
   const e = ETAPAS[S.i];
-  if (ROD && !S.ini) { const a = Math.ceil(S.rel); S.rel -= dt; if (S.rel <= 0) { S.rel = 0; bipe(990, .8); return acabou(`Tempo! ${S.rod === 1 ? 'Uma rodada completa' : S.rod + ' rodadas completas'}`); } if (Math.ceil(S.rel) !== a) { if (a === 61) fala('Último minuto'); relogio(); } }
-  if (S.prep > 0) { const a = Math.ceil(S.prep); S.prep -= dt; const b = Math.ceil(S.prep); if (b !== a && b > 0) bipe(660, .12); $('prep').textContent = b; if (S.prep <= 0) { S.ini = false; t = 0; bipe(990, .3); pinta(); } }
-  else if (e.reps) { const a = contadas(e); S.feito += dt * VEL[S.vel]; const b = contadas(e); if (b !== a) bipe(b >= e.reps ? 990 : b >= e.reps - 3 ? 760 : 520, b >= e.reps ? .35 : .09); if (b >= e.reps) { if (ROD || S.i < ETAPAS.length - 1) ir(S.i + 1, true); else acabou('Sequência concluída'); } else relogio(); }
-  else { const a = Math.ceil(S.left); S.left -= dt; const b = Math.ceil(S.left); if (b !== a && b > 0 && b <= 3) bipe(660, .12); if (S.left <= 0) { bipe(990, .35); if (S.i < ETAPAS.length - 1) ir(S.i + 1, true); else { S.left = 0; acabou('Sequência concluída'); } } else relogio(); }
+  if (ROD && !S.ini) { const a = Math.ceil(S.rel); S.rel -= dt; if (S.rel <= 0) { S.rel = 0; bipe(990, .8); return acabou(`Tempo! ${S.rod === 1 ? 'Uma rodada completa' : S.rod + ' rodadas completas'}`); } if (Math.ceil(S.rel) !== a) { if (a === 61) { fala('Último minuto'); musica(); } relogio(); } }
+  if (S.prep > 0) { const a = Math.ceil(S.prep); S.prep -= dt; const b = Math.ceil(S.prep); if (b !== a && b > 0) bipe(660, .12); $('prep').textContent = b; if (S.prep <= 0) { const sobra = -S.prep; S.prep = 0; S.ini = false; t = sobra; if (e.reps) S.feito = sobra * rodar(); else S.left -= sobra; bipe(990, .3); pinta(); musica(true); } }
+  else if (e.reps) { const a = contadas(e); S.feito += dt * rodar(); const b = contadas(e); if (b !== a) bipe(b >= e.reps ? 990 : b >= e.reps - 3 ? 760 : 520, b >= e.reps ? .35 : .09); if (b >= e.reps) { if (ROD || S.i < ETAPAS.length - 1) ir(S.i + 1, true); else acabou('Sequência concluída'); } else relogio(); }
+  else { const a = Math.ceil(S.left); S.left -= dt; const b = Math.ceil(S.left); if (b !== a && b > 0 && b <= 3) bipe(660, .12); if (S.left <= 0) { bipe(990, .35); if (S.i < ETAPAS.length - 1) ir(S.i + 1, true, -S.left); else { S.left = 0; acabou('Sequência concluída'); } } else relogio(); }
 }
 function tique(ts) {
-  if (!$('treino')) return; volta = requestAnimationFrame(tique); const dt = ult ? Math.min(.1, (ts - ult) / 1000) : 0; ult = ts;
-  if (S.run) passo(dt); t += dt * VEL[S.vel]; if (ETAPAS[S.i].reps && S.run && !(S.prep > 0) && S.feito > 0) t = S.feito; // contando repetições, corpo e contador andam juntos
+  if (!$('treino')) return; volta = requestAnimationFrame(tique); const real = ult ? (ts - ult) / 1000 : 0, dt = Math.min(.3, real); ult = ts;
+  if (S.run) { passo(dt); if (real > .3) musica(); } t += dt * (S.run ? rodar() : VEL[S.vel]); if (ETAPAS[S.i].reps && S.run && !(S.prep > 0) && S.feito > 0) t = S.feito; // contando repetições, corpo e contador andam juntos
 }
 addEventListener('keydown', e => { if (!$('treino') || $('lista').open || e.ctrlKey || e.altKey || e.metaKey || (e.target.closest?.('button') && (e.key === ' ' || e.key === 'Enter'))) return; if (e.key === ' ') { e.preventDefault(); $('go').click(); } else if (e.key === 'ArrowRight') $('skip').click(); else if (e.key === 'ArrowLeft') $('prev').click(); else if (e.key === 'Escape') voltar(); });
 
@@ -290,7 +324,7 @@ function rota() {
   const r = decodeURIComponent(location.hash.slice(1)) || 'treinar', [area, fn] = achar(r); if (r === atual) return;
   if (atual) altura[atual] = scrollY;
   if ($('treino') && !S.fim && comecou() && SEQ[SQ.id]) { G.parado = { sq: SQ.id, i: S.i, s: estado() }; guardar(); } // sair no meio não perde o treino
-  S.run = false; cala(); acordado(false); const trocou = !!atual; atual = r;
+  S.run = false; cala(); trilha.cala(.4); trilha.refaz = null; acordado(false); const trocou = !!atual; atual = r;
   let y = 0; if (pilha.at(-2) === r) { pilha.pop(); y = altura[r] || 0; } else if (pilha.at(-1) !== r) pilha.push(r);
   tela.replaceChildren(...fn().flat(9).filter(Boolean)); retomar = null; if ($('treino')) pinta();
   $('nav').hidden = !!$('treino'); for (const a of $('nav').children) a.dataset.a === area ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
@@ -306,4 +340,5 @@ function iniciar(salvo) {
   window.claude?.hot?.snapshot?.(() => ({ rota: atual, pilha, F, ...($('treino') ? { sq: SQ.id, i: S.i, s: estado() } : {}) }));
   rota();
 }
+setTimeout(() => trilha.guardaTudo(), 20000);
 window.claude?.hot?.ready ? window.claude.hot.ready(iniciar) : iniciar(window.claude?.hot?.data);

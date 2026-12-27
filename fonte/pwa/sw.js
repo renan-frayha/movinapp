@@ -19,6 +19,13 @@ async function guarda() {
   await Promise.all(Array.from({ length: 6 }, braco)); await c.put(LISTA, new Response(JSON.stringify(ARQUIVOS)));
   if ((await antigas()).length) await self.skipWaiting();
 }
+async function musica(q, u) {
+  const c = await caches.open('trilhas-movinapp'), a = await c.match(u.href); if (a) return a;
+  const r = await fetch(u.href, { cache: 'no-store' }); if (r.status !== 200) return r;
+  const b = await r.arrayBuffer(), nova = () => new Response(b, { headers: { 'content-type': 'audio/ogg' } });
+  try { for (const k of await c.keys()) if (new URL(k.url).pathname === u.pathname) await c.delete(k); await c.put(u.href, nova()); } catch (e) {} // sem espaço: toca assim mesmo
+  return nova();
+}
 self.addEventListener('install', e => e.waitUntil(guarda()));
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const recarrega = (await antigas()).length > 0;
@@ -30,5 +37,6 @@ self.addEventListener('message', e => { if (e.data === 'trocar') self.skipWaitin
 self.addEventListener('periodicsync', e => { if (e.tag === 'atualizar') e.waitUntil(self.registration.update().catch(() => {})); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || !u.href.startsWith(self.registration.scope)) return;
+  if (/\.ogg$/.test(u.pathname)) return e.respondWith(musica(e.request, u)); // trilha: baixa uma vez e fica
   e.respondWith((async () => { const c = await caches.open(CAIXA), a = await c.match(e.request.mode === 'navigate' ? './' : e.request, { ignoreSearch: true }); return a || fetch(e.request); })());
 });

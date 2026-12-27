@@ -1,3 +1,4 @@
 Boneco: escultura própria sobre as proporções de um corpo MakeHuman / MPFB2, CC0 1.0 (domínio público).
+Trilha sonora: composição própria. Instrumentos gravados: VCSL (Versilian Studios), Virtuosity Drums, Karoryfer Samples (Big Rusty Drums, Growlybass, Shinyguitar), todos CC0 1.0.
 three.js: licença MIT, Copyright 2010-2024 three.js authors. https://github.com/mrdoob/three.js/blob/master/LICENSE
 Fontes Figtree e Gabarito: SIL Open Font License 1.1. https://openfontlicense.org
