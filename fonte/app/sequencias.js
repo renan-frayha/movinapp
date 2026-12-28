@@ -22,5 +22,7 @@ export const SEQUENCIAS = [
   { id: 'flexoes', nome: 'Parte de cima em casa', tipo: 'Força', autor: '@a_k_da_don', url: 'https://www.instagram.com/reel/Df5QmKcK_nN/', modo: 'tempo', voltas: 2, descanso: 60, capa: 'fj-frente',
     itens: ['fj-frente', 'fj-fora', 'fj-juntas', 'fj-cotovelos', 'fj-punhos-abertos', 'fj-punhos-cruzados', 'fj-punhos', 'fj-recua'].map(m => ({ m, seg: 40 })) },
   { id: 'corpo21', nome: 'Corpo todo em 21 minutos', tipo: 'Força e fôlego', autor: '@gorickrun', url: 'https://www.instagram.com/reel/DhX9iHYhUcf/', modo: 'rodadas', min: 21, capa: 'joelho-cotovelo',
-    itens: [['corrida', 50], ['soldadinho', 50], ['agacha-twist', 12], ['flexao', 10], ['escaladores', 12], ['combate', 12], ['chute-lateral', 12], ['joelho-cotovelo', 12], ['sumo-polichinelo', 12], ['anjo', 12], ['desloca-toque', 12], ['meio-burpee', 12]].map(([m, reps]) => ({ m, reps })) }
+    itens: [['corrida', 50], ['soldadinho', 50], ['agacha-twist', 12], ['flexao', 10], ['escaladores', 12], ['combate', 12], ['chute-lateral', 12], ['joelho-cotovelo', 12], ['sumo-polichinelo', 12], ['anjo', 12], ['desloca-toque', 12], ['meio-burpee', 12]].map(([m, reps]) => ({ m, reps })) },
+  { id: 'kalari', nome: 'Mobilidade kalari', tipo: 'Coordenação e mobilidade', autor: '@surya.prathap.singh', url: 'https://www.instagram.com/reel/DhK6Sv4o5VG/', modo: 'tempo', voltas: 3, capa: 'guarda-chute',
+    itens: ['cavalo-inclina', 'guarda-chute', 'serpente', 'grande-circulo'].map(m => ({ m, seg: 25 })) }
 ];

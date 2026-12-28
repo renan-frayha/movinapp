@@ -8,7 +8,7 @@ export const FAIXAS = [
   { id: 'sol', nome: 'Sol', estilo: 'Batida afro com congas e marimba' }, { id: 'raiz', nome: 'Raiz', estilo: 'Levada de baixo, agogô e guitarra limpa' },
   { id: 'lua', nome: 'Lua', estilo: 'Pulso lento e grave para soltar o corpo' }
 ].map(f => ({ ...f, bpm: MAPA[f.id].bpm }));
-const PLANO = { calistenia: ['ladeira', 'baile', 'motor'], corpo21: ['corre', 'ladeira', 'baile'], jiujitsu: ['tatame', 'ferro'], flexoes: ['ferro', 'ladeira'], abdomen: ['motor', 'baile', 'motor'], aquece: ['raiz', 'sol'], despertar: ['sol'], pausa: ['sol'], mobilidade: ['sol', 'raiz'], manha10: ['raiz', 'sol'], costas4: ['raiz'], noite: ['lua'] };
+const PLANO = { calistenia: ['ladeira', 'baile', 'motor'], corpo21: ['corre', 'ladeira', 'baile'], jiujitsu: ['tatame', 'ferro'], flexoes: ['ferro', 'ladeira'], abdomen: ['motor', 'baile', 'motor'], aquece: ['raiz', 'sol'], despertar: ['sol'], pausa: ['sol'], mobilidade: ['sol', 'raiz'], manha10: ['raiz', 'sol'], costas4: ['raiz'], noite: ['lua'], kalari: ['raiz', 'tatame', 'tatame'] };
 const DA_FAMILIA = { aquecer: 'sol', quadril: 'raiz', coluna: 'raiz', soltar: 'lua', pernas: 'ladeira', empurrar: 'ferro', centro: 'motor', solo: 'tatame' };
 export const planoDe = (sq, fam) => PLANO[sq.id] || [DA_FAMILIA[fam] || 'sol'];
 export const NOME = Object.fromEntries(FAIXAS.map(f => [f.id, f]));
