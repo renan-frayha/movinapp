@@ -105,3 +105,8 @@ dialog{border:0;padding:0;margin:auto 0 0;width:100%;max-width:none;max-height:8
 .tri-vol{display:flex;align-items:center;gap:14px;min-height:48px} .tri-vol input{flex:1;height:44px;accent-color:var(--bt);min-width:0}
 .tri-f{display:block;width:100%;text-align:left;padding:12px 16px;min-height:64px;border-radius:22px;color:var(--ink)} .tri-f b{display:block;font-weight:600;font-size:18px;line-height:1.25} .tri-f span{display:block;color:var(--mute);font-size:15px;line-height:1.35;margin-top:2px} .tri-f[aria-pressed=true]{background:var(--bt);color:var(--btt)} .tri-f[aria-pressed=true] span{color:inherit;opacity:.82}
 .tri-ouvir{min-width:104px;text-align:center;justify-content:center} .tri ul{display:grid;gap:2px}
+
+.tmp{padding:4px var(--lado) calc(20px + env(safe-area-inset-bottom));display:grid;gap:6px} .tmp-l{display:grid;grid-template-columns:1fr 48px 92px 48px;align-items:center;min-height:64px} .tmp-l b{font-weight:600;font-size:18px;line-height:1.25} .tmp-l span{text-align:center;font:700 20px/1.1 var(--tit);font-variant-numeric:tabular-nums} .tmp-l .sbt{background:var(--sup)} .tmp-l .sbt:disabled{opacity:.35}
+.tmp-total{margin-top:8px;padding:14px 18px;border-radius:22px;background:var(--sup);font-size:17px} .tmp .sec2{width:100%}
+.tmp-abre{display:inline-flex;align-items:center;gap:10px;margin-top:12px} .tmp-abre .ic{width:22px;height:22px}
+.cont{color:inherit;min-height:60px;border-radius:24px;width:100%} .cont .ic{width:20px;height:20px;color:var(--mute);align-self:center} .cont:disabled{visibility:hidden} .cont.pausa #num{color:var(--ac)}
